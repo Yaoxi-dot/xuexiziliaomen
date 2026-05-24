@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vanity Fair · Study Knowledge Base</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FAF6F0;
+  --bg-card: #FFFFFF;
+  --bg-warm: #F5EFE6;
+  --bg-reveal: #FFF9F0;
+  --text: #2C2418;
+  --text-light: #6B5D4F;
+  --text-muted: #9B8E7E;
+  --accent: #8B4513;
+  --accent-light: #C4956A;
+  --accent-bg: #FDF3E7;
+  --highlight: #FFEAA7;
+  --highlight-strong: #FFD93D;
+  --green: #2D6A4F;
+  --green-bg: #EDF6F0;
+  --red: #9B2226;
+  --red-bg: #FDF0F0;
+  --blue: #1B4965;
+  --blue-bg: #EDF4FA;
+  --border: #E5DDD2;
+  --border-light: #F0EBE3;
+  --shadow: rgba(44,36,24,0.06);
+  --radius: 6px;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Source Serif 4', Georgia, serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* NAV */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(250,246,240,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+}
+.nav-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; align-items: center; gap: 8px;
+  overflow-x: auto; scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.nav-inner::-webkit-scrollbar { display: none; }
+.nav-btn {
+  font-family: var(--font-body);
+  font-size: 13px; font-weight: 400;
+  padding: 14px 16px;
+  border: none; background: none;
+  color: var(--text-light);
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+}
+.nav-btn:hover { color: var(--text); }
+.nav-btn.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+/* HEADER */
+.hero {
+  max-width: 1100px; margin: 0 auto;
+  padding: 60px 24px 40px;
+  text-align: center;
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: 48px; font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.hero .subtitle {
+  font-family: var(--font-display);
+  font-size: 22px; font-weight: 400;
+  font-style: italic;
+  color: var(--text-light);
+  margin-bottom: 16px;
+}
+.hero .meta {
+  font-size: 13px; color: var(--text-muted);
+  letter-spacing: 1px; text-transform: uppercase;
+}
+
+/* MAIN CONTENT */
+.main { max-width: 1100px; margin: 0 auto; padding: 0 24px 80px; }
+.section { display: none; }
+.section.active { display: block; }
+
+/* SECTION TITLE */
+.sec-title {
+  font-family: var(--font-display);
+  font-size: 32px; font-weight: 600;
+  color: var(--text);
+  margin: 40px 0 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.sec-desc {
+  font-size: 15px; color: var(--text-light);
+  margin-bottom: 32px;
+  max-width: 720px;
+}
+
+/* PASSAGE BLOCK */
+.passage-block {
+  margin-bottom: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+.passage-block:hover { box-shadow: 0 2px 12px var(--shadow); }
+.passage-header {
+  padding: 16px 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  user-select: none;
+}
+.passage-num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+  background: var(--accent-bg);
+  padding: 3px 8px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+.passage-text {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text);
+  flex: 1;
+}
+.passage-text .hw {
+  background: var(--highlight);
+  padding: 0 3px;
+  border-radius: 2px;
+  font-weight: 500;
+}
+.passage-toggle {
+  flex-shrink: 0;
+  font-size: 18px;
+  color: var(--text-muted);
+  transition: transform 0.3s;
+  margin-top: 2px;
+}
+.passage-block.open .passage-toggle { transform: rotate(180deg); }
+.passage-body {
+  display: none;
+  padding: 0 20px 20px 20px;
+  border-top: 1px solid var(--border-light);
+}
+.passage-block.open .passage-body { display: block; }
+
+/* ANALYSIS SECTIONS */
+.analysis-group {
+  margin-top: 16px;
+}
+.analysis-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--accent);
+  margin-bottom: 8px;
+  display: flex; align-items: center; gap: 6px;
+}
+.analysis-label::before {
+  content: '';
+  width: 12px; height: 1px;
+  background: var(--accent-light);
+}
+.analysis-content {
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--text);
+  padding-left: 18px;
+  border-left: 2px solid var(--border-light);
+  margin-bottom: 16px;
+}
+.analysis-content .hw {
+  background: var(--highlight);
+  padding: 0 3px;
+  border-radius: 2px;
+  font-weight: 600;
+}
+.analysis-content .bible-ref {
+  font-style: italic;
+  color: var(--accent);
+}
+.analysis-content .modern-eng {
+  color: var(--blue);
+  font-style: italic;
+}
+
+/* VOCAB WORD CARD */
+.vocab-card {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+  overflow: hidden;
+  background: var(--bg-card);
+  font-size: 14px;
+}
+.vocab-word {
+  padding: 12px 16px;
+  background: var(--accent-bg);
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--accent);
+  display: flex; align-items: center;
+  border-right: 1px solid var(--border);
+}
+.vocab-def { padding: 12px 16px; line-height: 1.7; }
+.vocab-def .tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  margin-right: 4px;
+}
+.tag-false { background: var(--red-bg); color: var(--red); }
+.tag-archaic { background: var(--blue-bg); color: var(--blue); }
+.tag-bible { background: var(--green-bg); color: var(--green); }
+
+/* TABLE */
+.ref-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  margin-bottom: 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.ref-table thead { background: var(--bg-warm); }
+.ref-table th {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-light);
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.ref-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-light);
+  line-height: 1.6;
+  vertical-align: top;
+}
+.ref-table tr:last-child td { border-bottom: none; }
+.ref-table tr:hover { background: var(--bg-warm); }
+
+/* QUIZ */
+.quiz-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  padding: 24px;
+  margin-bottom: 16px;
+}
+.quiz-q {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 12px;
+  display: flex; gap: 8px;
+}
+.quiz-q-num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+  background: var(--accent-bg);
+  padding: 2px 8px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  height: fit-content;
+}
+.quiz-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.quiz-opt {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.15s;
+  background: var(--bg-card);
+}
+.quiz-opt:hover { border-color: var(--accent-light); background: var(--accent-bg); }
+.quiz-opt.selected { border-color: var(--accent); background: var(--accent-bg); font-weight: 500; }
+.quiz-opt.correct { border-color: var(--green); background: var(--green-bg); }
+.quiz-opt.wrong { border-color: var(--red); background: var(--red-bg); }
+.quiz-answer {
+  display: none;
+  padding: 14px 16px;
+  background: var(--bg-warm);
+  border-radius: var(--radius);
+  font-size: 14px;
+  line-height: 1.7;
+  margin-top: 8px;
+}
+.quiz-answer.show { display: block; }
+.quiz-btn {
+  font-family: var(--font-body);
+  padding: 8px 20px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s;
+}
+.quiz-btn:hover { background: #6D350F; }
+.quiz-btn.outline {
+  background: transparent;
+  color: var(--accent);
+}
+.quiz-btn.outline:hover { background: var(--accent-bg); }
+
+/* SHORT ANSWER */
+.sa-input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 14px;
+  margin-bottom: 8px;
+  background: var(--bg-card);
+}
+.sa-input:focus { outline: none; border-color: var(--accent); }
+textarea.sa-input { min-height: 100px; resize: vertical; }
+
+/* ESSAY TEMPLATE */
+.essay-tmpl {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+.essay-tmpl-header {
+  padding: 16px 20px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg-warm);
+}
+.essay-tmpl-header h3 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+}
+.essay-tmpl-body {
+  display: none;
+  padding: 20px;
+  font-size: 14.5px;
+  line-height: 1.8;
+}
+.essay-tmpl.open .essay-tmpl-body { display: block; }
+
+/* KEY SENTENCE */
+.key-sent {
+  border-left: 3px solid var(--accent);
+  padding: 16px 20px;
+  background: var(--accent-bg);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  margin-bottom: 16px;
+  font-size: 14.5px;
+}
+.key-sent .original {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-style: italic;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.key-sent .label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent);
+  margin: 8px 0 4px;
+}
+.key-sent .content { color: var(--text-light); }
+
+/* SCORE */
+.score-bar {
+  padding: 20px 24px;
+  background: var(--bg-warm);
+  border-radius: var(--radius);
+  margin-bottom: 24px;
+  display: flex; align-items: center; gap: 16px;
+}
+.score-num {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.score-label { font-size: 14px; color: var(--text-light); }
+
+/* TIP BOX */
+.tip-box {
+  padding: 16px 20px;
+  border-radius: var(--radius);
+  margin-bottom: 16px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.tip-box.info { background: var(--blue-bg); border-left: 3px solid var(--blue); }
+.tip-box.warn { background: var(--highlight); border-left: 3px solid #E6A817; color: #6B5300; }
+.tip-box.success { background: var(--green-bg); border-left: 3px solid var(--green); }
+.tip-box strong { font-weight: 600; }
+
+/* SUBSECTION */
+.subsec {
+  margin-top: 36px;
+}
+.subsec-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.subsec-desc {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+/* FILTER PILLS */
+.filter-row {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.filter-pill {
+  font-family: var(--font-body);
+  font-size: 13px;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--bg-card);
+  cursor: pointer;
+  color: var(--text-light);
+  transition: all 0.15s;
+}
+.filter-pill:hover { border-color: var(--accent-light); }
+.filter-pill.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+/* PROGRESS */
+.progress-wrap {
+  height: 6px;
+  background: var(--border-light);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 3px;
+  transition: width 0.4s;
+}
+
+@media (max-width: 700px) {
+  .hero h1 { font-size: 32px; }
+  .hero .subtitle { font-size: 18px; }
+  .vocab-card { grid-template-columns: 1fr; }
+  .vocab-word { border-right: none; border-bottom: 1px solid var(--border); }
+  .nav-btn { padding: 12px 12px; font-size: 12px; }
+  .passage-text { font-size: 14px; }
+  .sec-title { font-size: 26px; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>Vanity Fair</h1>
+  <div class="subtitle">The Pilgrim's Progress · Chapter VI</div>
+  <div class="meta">John Bunyan (1678) · Interactive Study Knowledge Base</div>
+</div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="showTab('passages')">Passage Analysis</button>
+    <button class="nav-btn" onclick="showTab('vocab')">Vocabulary</button>
+    <button class="nav-btn" onclick="showTab('bible')">Biblical Allusions</button>
+    <button class="nav-btn" onclick="showTab('allegory')">Allegory & Background</button>
+    <button class="nav-btn" onclick="showTab('keys')">Key Sentences</button>
+    <button class="nav-btn" onclick="showTab('essays')">Essay Templates</button>
+    <button class="nav-btn" onclick="showTab('tips')">Test-Day Tips</button>
+    <button class="nav-btn" onclick="showTab('quiz')">Self-Test</button>
+  </div>
+</nav>
+
+<div class="main">
+
+<!-- ============ TAB 1: PASSAGE ANALYSIS ============ -->
+<div class="section active" id="sec-passages">
+<h2 class="sec-title">Passage-by-Passage Analysis</h2>
+<p class="sec-desc">Click each passage to reveal: modern English paraphrase, Chinese translation, highlighted vocabulary, archaic grammar notes, and biblical/historical background.</p>
+
+<div id="passage-container"></div>
+</div>
+
+<!-- ============ TAB 2: VOCABULARY ============ -->
+<div class="section" id="sec-vocab">
+<h2 class="sec-title">Vocabulary Master List</h2>
+<p class="sec-desc">All highlighted words organized by category. <span class="tag tag-false">FALSE FRIEND</span> = looks modern but means something different. <span class="tag tag-archaic">ARCHAIC</span> = no longer used. <span class="tag tag-bible">BIBLICAL</span> = religious terminology.</p>
+
+<div class="filter-row">
+  <button class="filter-pill active" onclick="filterVocab('all')">All</button>
+  <button class="filter-pill" onclick="filterVocab('false')">⚠ False Friends</button>
+  <button class="filter-pill" onclick="filterVocab('archaic')">Archaic</button>
+  <button class="filter-pill" onclick="filterVocab('bible')">Biblical / Puritan</button>
+</div>
+<div id="vocab-container"></div>
+</div>
+
+<!-- ============ TAB 3: BIBLICAL ALLUSIONS ============ -->
+<div class="section" id="sec-bible">
+<h2 class="sec-title">Biblical Allusions & Sources</h2>
+<p class="sec-desc">Every biblical reference in this chapter, with the original verse and its function in Bunyan's text.</p>
+
+<table class="ref-table" id="bible-table">
+<thead><tr><th>Phrase in Bunyan</th><th>Biblical Source</th><th>Original Wording (KJV)</th><th>Function in Text</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+
+<!-- ============ TAB 4: ALLEGORY & BACKGROUND ============ -->
+<div class="section" id="sec-allegory">
+<h2 class="sec-title">Allegory & Background</h2>
+
+<div class="subsec">
+<div class="subsec-title">Allegorical Meanings</div>
+<div class="subsec-desc">Every name in Bunyan's allegory has a symbolic meaning.</div>
+<table class="ref-table">
+<thead><tr><th>Allegorical Name</th><th>Represents</th></tr></thead>
+<tbody>
+<tr><td>Vanity (the town)</td><td>The entire worldly world — everything transient and spiritually worthless</td></tr>
+<tr><td>Vanity Fair</td><td>The system of worldly desires, commerce, and temptation</td></tr>
+<tr><td>Celestial City / heavenly Jerusalem</td><td>Heaven — the believer's final destination</td></tr>
+<tr><td>Wilderness 旷野</td><td>A place of spiritual testing (echoing Israel's 40-year wandering in Exodus)</td></tr>
+<tr><td>Christian 基督徒</td><td>Every soul seeking salvation — the Everyman figure</td></tr>
+<tr><td>Faithful 忠信</td><td>The model martyr; absolute fidelity to faith unto death</td></tr>
+<tr><td>Hopeful 盼望</td><td>The convert born from witnessing Faithful's martyrdom</td></tr>
+<tr><td>Beelzebub / the great one of the fair</td><td>Satan and his worldly agents</td></tr>
+<tr><td>The cage / irons / chains</td><td>Worldly power's instruments of persecution against believers</td></tr>
+<tr><td>The men of this world</td><td>Unbelievers, those whose values are earthly</td></tr>
+<tr><td>The ware of Rome</td><td>The Roman Catholic Church's corruptions (indulgences, sale of offices)</td></tr>
+<tr><td>The language of Canaan</td><td>The language of true believers — Scripture-saturated speech</td></tr>
+<tr><td>Buying the Truth</td><td>The true pursuit of salvation — the only valid "purchase"</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="subsec">
+<div class="subsec-title">Author & Historical Context</div>
+<div class="tip-box info">
+<strong>John Bunyan (1628–1688)</strong> — English Puritan (Baptist) preacher, largely self-taught. Imprisoned ~12 years in Bedford jail for unlicensed preaching after the Restoration of the monarchy (1660). Began <em>The Pilgrim's Progress</em> in prison.<br><br>
+<strong>Publication:</strong> Part I in 1678; Part II in 1684.<br><br>
+<strong>Genre:</strong> Religious allegory in the <strong>dream-vision</strong> tradition (cf. <em>Piers Plowman</em>, <em>The Romance of the Rose</em>). Full title: <em>The Pilgrim's Progress from This World to That Which Is to Come, Delivered under the Similitude of a Dream</em>.<br><br>
+<strong>Puritanism:</strong> Puritans sought to "purify" the Church of England of Catholic ceremony. They believed in Scripture alone as authority, plain preaching, and personal inward conversion. After the Restoration, nonconformist preaching was illegal — Bunyan's persecution is directly reflected in Vanity Fair.<br><br>
+<strong>Legacy:</strong> For two centuries, the best-selling English book after the Bible. Translated into 200+ languages. "Vanity Fair" became a cultural idiom — Thackeray's novel (1847–48) and the magazine both take their name from Bunyan.
+</div>
+</div>
+
+<div class="subsec">
+<div class="subsec-title">What Comes Before Vanity Fair</div>
+<div class="analysis-content">
+Christian's journey begins in the <strong>City of Destruction</strong>, where he reads the Bible and learns the city will burn. Burdened by sin (a literal heavy pack on his back), he flees, guided by <strong>Evangelist</strong>. Key episodes: sinking into the <strong>Slough of Despond</strong> (doubt); being misled by <strong>Mr. Worldly Wiseman</strong>; passing through the <strong>Wicket Gate</strong>; arriving at the <strong>Cross</strong>, where his burden rolls off into a tomb (salvation). He climbs the <strong>Hill Difficulty</strong>, rests at the <strong>House Beautiful</strong>, fights <strong>Apollyon</strong> in the <strong>Valley of Humiliation</strong>, and survives the <strong>Valley of the Shadow of Death</strong>. He is joined by <strong>Faithful</strong> before Vanity Fair.
+</div>
+</div>
+
+<div class="subsec">
+<div class="subsec-title">What Comes After Vanity Fair</div>
+<div class="analysis-content">
+<strong>Faithful is tried</strong> before Judge <strong>Lord Hate-good</strong>, with witnesses named <strong>Envy, Superstition, Pickthank</strong> and a jury including <strong>Mr. Malice, Mr. No-good</strong>. Faithful is condemned and <strong>martyred</strong> — burned at the stake. A chariot carries him to the Celestial City. Christian escapes and is joined by <strong>Hopeful</strong>, who was converted by witnessing Faithful's death. They later face <strong>Giant Despair</strong> in <strong>Doubting Castle</strong>, escape with the key called <strong>Promise</strong>, reach the <strong>Delectable Mountains</strong>, and finally cross the <strong>River of Death</strong> to enter the Celestial City.
+</div>
+</div>
+
+<div class="subsec">
+<div class="subsec-title">Structural Importance of Vanity Fair</div>
+<div class="analysis-content">
+Vanity Fair is a <strong>structural hinge</strong> in Part I. Before it, trials are internal/solitary (doubt, combat); here the trial is <strong>social, political, and economic</strong>. Three outcomes shape the rest: (1) <strong>Faithful martyred</strong> — the only major pilgrim death; (2) <strong>Hopeful converted</strong> — proving "the blood of martyrs is the seed of the Church" (Tertullian); (3) <strong>thematic shift</strong> from personal salvation to public witness.
+</div>
+</div>
+</div>
+
+<!-- ============ TAB 5: KEY SENTENCES ============ -->
+<div class="section" id="sec-keys">
+<h2 class="sec-title">Key Sentences to Memorize</h2>
+<p class="sec-desc">These are the sentences most likely to appear on the test. Know the original, the modern paraphrase, the biblical source, and the significance.</p>
+<div id="keys-container"></div>
+</div>
+
+<!-- ============ TAB 6: ESSAY TEMPLATES ============ -->
+<div class="section" id="sec-essays">
+<h2 class="sec-title">Essay Templates & Model Answers</h2>
+<p class="sec-desc">Click each question to reveal a model answer framework. Adapt the structure and key phrases for your own essay.</p>
+<div id="essays-container"></div>
+</div>
+
+<!-- ============ TAB 7: TEST-DAY TIPS ============ -->
+<div class="section" id="sec-tips">
+<h2 class="sec-title">Test-Day Strategy</h2>
+
+<div class="tip-box warn">
+<strong>Golden Rule:</strong> Almost every question can be anchored in three things: (1) the allegorical meaning, (2) the biblical source, (3) Bunyan's Puritan context. These three angles let you write substantively on anything.
+</div>
+
+<div class="subsec">
+<div class="subsec-title">By Question Type</div>
+
+<div class="tip-box info">
+<strong>Vocabulary Questions:</strong> If you don't recognize a word, try decomposing it. The suffix <em>-eth</em> = modern <em>-s</em> (3rd person singular). Prefix <em>there-/where-/here-</em> + preposition = archaic relative. Remember the "false friends" — <em>lusty, cheapen, let, pitifully, amuse, presently, still, moment, carriage, conversation</em> — the modern meaning is WRONG here.
+</div>
+
+<div class="tip-box info">
+<strong>Translation/Paraphrase Questions:</strong> Step 1: mentally convert archaic → modern English (<em>'tis</em> → <em>it is</em>, <em>beareth</em> → <em>bears</em>, <em>thither</em> → <em>there</em>). Step 2: render in clear modern English. Step 3: if Chinese is needed, translate from your modern English version.
+</div>
+
+<div class="tip-box info">
+<strong>Source Identification:</strong> If you can't recall the exact chapter:verse, give the BOOK name at minimum (<em>Proverbs, Psalms, Hebrews, 1 Peter, Ecclesiastes</em>). Partial credit > blank. Say "from the Old/New Testament" as fallback.
+</div>
+
+<div class="tip-box info">
+<strong>Essay/Short-Answer:</strong> Always structure around: <em>What does the text say?</em> → <em>What biblical source is behind it?</em> → <em>How does Bunyan's life illuminate it?</em> Use these linking phrases:<br>
+• "Bunyan's allegory equates X with Y..."<br>
+• "This phrase directly quotes / echoes [biblical source]..."<br>
+• "As a Puritan dissenter imprisoned for his faith, Bunyan..."<br>
+• "The rhetorical device of <em>accumulatio</em> functions to..."<br>
+• "This dramatizes the Christian principle that..."
+</div>
+</div>
+
+<div class="subsec">
+<div class="subsec-title">Fill-in-the-Blank Likely Pairs</div>
+<table class="ref-table">
+<thead><tr><th>Modern English Prompt</th><th>Bunyan's Word (Answer)</th></tr></thead>
+<tbody>
+<tr><td>The town where <em>it is</em> kept...</td><td><strong>'tis</strong></td></tr>
+<tr><td>Almost five thousand years <em>ago</em></td><td><strong>agone</strong></td></tr>
+<tr><td>Comes to that place</td><td><strong>cometh thither</strong></td></tr>
+<tr><td>To regard as worthless</td><td><strong>set very light by</strong></td></tr>
+<tr><td>Investigation / interrogation</td><td><strong>examination</strong></td></tr>
+<tr><td>In a disturbance / uproar</td><td><strong>in a hubbub</strong></td></tr>
+<tr><td>Pitilessly / mercilessly</td><td><strong>pitifully</strong></td></tr>
+<tr><td>Several / various (archaic)</td><td><strong>divers</strong></td></tr>
+<tr><td>To buy / bargain for (archaic)</td><td><strong>cheapen</strong></td></tr>
+<tr><td>To hinder / obstruct (archaic)</td><td><strong>let</strong></td></tr>
+<tr><td>Sat in judgement on them</td><td><strong>sat upon them</strong></td></tr>
+<tr><td>Spending money</td><td><strong>laying out</strong></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<!-- ============ TAB 8: QUIZ ============ -->
+<div class="section" id="sec-quiz">
+<h2 class="sec-title">Self-Test Quiz</h2>
+<p class="sec-desc">Test your knowledge. Click your answer, then check. Your score is tracked at the top.</p>
+
+<div class="score-bar">
+  <div class="score-num" id="score-display">0/0</div>
+  <div class="score-label">Correct answers</div>
+  <button class="quiz-btn outline" onclick="resetQuiz()" style="margin-left:auto;">Reset All</button>
+</div>
+
+<div class="filter-row">
+  <button class="filter-pill active" onclick="filterQuiz('all')">All Questions</button>
+  <button class="filter-pill" onclick="filterQuiz('vocab')">Vocabulary</button>
+  <button class="filter-pill" onclick="filterQuiz('bible')">Biblical Sources</button>
+  <button class="filter-pill" onclick="filterQuiz('allegory')">Allegory</button>
+  <button class="filter-pill" onclick="filterQuiz('comprehension')">Comprehension</button>
+</div>
+
+<div id="quiz-container"></div>
+</div>
+
+</div><!-- /.main -->
+
+<script>
+// ===== TAB NAVIGATION =====
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({top: 200, behavior: 'smooth'});
+}
+
+// ===== PASSAGE DATA =====
+const passages = [
+{num:"§1-①", text:`Then I saw in my dream, that when they were got out of the <span class="hw">wilderness</span>, they <span class="hw">presently</span> saw a town before them, and the name of that town is <span class="hw">Vanity</span>; and at the town there is a fair kept called <span class="hw">Vanity Fair</span>.`,
+zh:`"接着我在梦中看见，他们走出旷野之后，眼前不久便望见一座城；那城的名字叫作'虚空'(Vanity)；城中常年开着一个市集，名为'虚华市集'(Vanity Fair)。"`,
+modern:`"Then I saw in my dream that when they had gotten out of the wilderness, they soon saw a town before them, named Vanity; and at the town there is a fair called Vanity Fair."`,
+vocab:`<strong>wilderness</strong> — a wild uninhabited region; biblically, a place of spiritual testing 旷野、灵性试炼之地<br>
+<strong>presently</strong> — <span class="tag tag-false">FALSE FRIEND</span> soon, immediately 立刻 (NOT "currently")<br>
+<strong>Vanity</strong> — emptiness, futility, worthlessness 虚空、虚妄 (NOT "conceit/自负")<br>
+<strong>a fair kept</strong> — "kept" = held, maintained 举办、持续举行`,
+archaic:`"were got out of" — Early Modern English uses <em>be</em> as auxiliary with verbs of motion (cf. "He is come" = "He has come"). Survives in hymns: "Joy to the world, the Lord <em>is</em> come."<br>"in my dream" — the recurring dream-vision frame of the entire book.`,
+background:`This sentence establishes the <strong>dream-vision allegory</strong> frame. The subtitle of the book is <em>Delivered under the Similitude of a Dream</em>. This places Bunyan in the tradition of medieval dream-vision poetry (<em>Piers Plowman</em>, <em>The Romance of the Rose</em>).<br><br>
+The <strong>wilderness</strong> echoes Israel's 40-year wandering in Exodus and Christ's 40-day temptation in the desert (Matthew 4). In Bunyan's narrative, passing through wilderness leads to facing worldly temptation.`
+},
+{num:"§1-②", text:`It is kept all the year long, it <span class="hw">beareth</span> the name of Vanity Fair, because the town where <span class="hw">'tis</span> kept is lighter than vanity; and also, because all that is there sold, or that <span class="hw">cometh thither</span>, is vanity. As is the saying of the wise, <em>All that cometh is vanity.</em>`,
+zh:`"这市集常年开着，得名为'虚华市集'，原因有二：一是举办市集的那座城本身就比虚空还要轻飘；二是那里所卖的一切，以及一切来到那里的，都是虚空。正如那智者所言：'凡来到的，都是虚空。'"`,
+modern:`"It is held all year long. It bears the name of Vanity Fair because the town where it is held is lighter than vanity; and also because everything sold there, or that comes there, is vanity. As the wise man says, 'All that comes is vanity.'"`,
+vocab:`<strong>beareth</strong> — <span class="tag tag-archaic">ARCHAIC</span> bears; 3rd-person -eth = modern -s 得名为<br>
+<strong>'tis</strong> — <span class="tag tag-archaic">ARCHAIC</span> contraction of "it is" (cf. 'twas = it was)<br>
+<strong>cometh thither</strong> — cometh = comes; thither = to that place 来到那里<br>
+<strong>lighter than vanity</strong> — even emptier than emptiness 比虚空还轻飘<br>
+<strong>the wise</strong> — the author of Ecclesiastes (traditionally Solomon) 智者/传道者`,
+archaic:`<strong>-eth</strong> ending: 3rd-person singular present, standard in KJV Bible and Bunyan. beareth = bears, cometh = comes.<br>
+<strong>'tis</strong> = it is. Family: 'twas (it was), 'twere (it were), 'twill (it will).<br>
+<strong>thither</strong> = to there. Triad: hither (to here), thither (to there), whither (to where).`,
+background:`Two biblical sources layered:<br>
+(1) <span class="bible-ref">Ecclesiastes 1:2</span> — "Vanity of vanities; all is vanity." Hebrew <em>hevel</em> = breath/vapour. The core verdict of Ecclesiastes on all worldly pursuit.<br>
+(2) <span class="bible-ref">Psalm 62:9</span> — "laid in the balance, they are altogether lighter than vanity." Bunyan's "lighter than vanity" is near-verbatim.<br><br>
+Bunyan's method: name the town after a biblical verdict, then cite Scripture as proof. This is classic <strong>Puritan sermon structure</strong> — assert, then seal with the Word.`
+},
+{num:"§2-③", text:`This fair is no <span class="hw">new-erected</span> business, but a thing of ancient standing; I will show you the original of it.`,
+zh:`"这市集并非新近设立的买卖，而是古已有之；我这就告诉你它的来历。"`,
+modern:`"This fair was not recently established; it has existed for a very long time. I will show you its origin."`,
+vocab:`<strong>new-erected</strong> — newly built or established 新设立的<br>
+<strong>of ancient standing</strong> — long-established 历史悠久的<br>
+<strong>original</strong> — origin, beginning (note 3) 起源、来历`,
+archaic:`"original" in the sense of "origin" is now obsolete in everyday English but was standard in the 17th century.`,
+background:`Bunyan emphasizes that worldly temptation is not a modern phenomenon — it is as old as fallen humanity. This prepares for the "five thousand years" reference, placing the fair within Puritan biblical chronology (Creation ~4004 BC per Archbishop Ussher).`
+},
+{num:"§2-④", text:`Almost five thousand years <span class="hw">agone</span>, there were <span class="hw">pilgrims</span> walking to the <span class="hw">Celestial City</span>, as these two honest persons are; and <span class="hw">Beelzebub</span>, <span class="hw">Apollyon</span>, and <span class="hw">Legion</span>, with their companions, perceiving by the path that the pilgrims made, that their way to the city lay through this town of Vanity, they <span class="hw">contrived</span> here to set up a fair...`,
+zh:`"几乎五千年前，就有朝圣者像这两位老实人一样，走在通往天城的路上；别西卜、亚玻伦和群魔，连同它们的同伙，从朝圣者所行之路看出他们前往天城的必经之处正是这虚空之城，便密谋在此设立一个市集……"`,
+modern:`"Almost five thousand years ago, there were pilgrims walking to the Celestial City, just as these two honest men are now. Beelzebub, Apollyon, and Legion, with their companions, seeing that the pilgrims' path ran through this town, schemed to set up a fair here..."`,
+vocab:`<strong>agone</strong> — <span class="tag tag-archaic">ARCHAIC</span> ago (note 4) 以前<br>
+<strong>pilgrims</strong> — <span class="tag tag-bible">BIBLICAL</span> religious travelers; spiritual seekers 朝圣者、天路客<br>
+<strong>Celestial City</strong> — <span class="tag tag-bible">BIBLICAL</span> Heaven / the New Jerusalem 天城<br>
+<strong>Beelzebub</strong> — <span class="tag tag-bible">BIBLICAL</span> a name for Satan, "lord of the flies" 别西卜 (Matthew 12:24)<br>
+<strong>Apollyon</strong> — <span class="tag tag-bible">BIBLICAL</span> "the Destroyer" 亚玻伦 (Revelation 9:11)<br>
+<strong>Legion</strong> — <span class="tag tag-bible">BIBLICAL</span> a multitude of demons 群魔 (Mark 5:9 "My name is Legion: for we are many")<br>
+<strong>contrived</strong> — devised, schemed cunningly 密谋、策划`,
+archaic:`<strong>agone</strong> = ago. Only found in deliberately archaic or poetic language today.`,
+background:`"Five thousand years" = since Creation per Puritan biblical chronology (Archbishop Ussher: 4004 BC).<br><br>
+Three demonic names, each from Scripture:<br>
+• <strong>Beelzebub</strong> — <span class="bible-ref">Matthew 12:24</span>: "prince of the devils"; name from 2 Kings 1:2, originally a Philistine god<br>
+• <strong>Apollyon</strong> — <span class="bible-ref">Revelation 9:11</span>: "the angel of the bottomless pit, whose name in the Greek tongue hath his name Apollyon" (= Destroyer). Christian fought this monster earlier in the Valley of Humiliation.<br>
+• <strong>Legion</strong> — <span class="bible-ref">Mark 5:9</span>: a possessed man says "My name is Legion: for we are many" — a Roman legion = ~5,000 soldiers, signifying multitude of evil.<br><br>
+Bunyan places three biblical demons as co-conspirators — the fair is Hell's deliberate trap, not a human accident.`
+},
+{num:"§2-⑤", text:`...a fair <span class="hw">wherein</span> should be sold all sorts of vanity, and that it should last all the year long.`,
+zh:`"……在这市集中要出售各样虚空之物，并且要常年开着。"`,
+modern:`"...a fair in which all sorts of worthless things should be sold, and that should last all year."`,
+vocab:`<strong>wherein</strong> — <span class="tag tag-archaic">ARCHAIC</span> in which (note 6) 在其中。Family: herein, therein, whereby, whereof.`,
+archaic:`<em>wherein, therein, hereby, whereby</em> — compound relative adverbs still found in legal/formal English today.`,
+background:``
+},
+{num:"§3-⑥", text:`Therefore at this fair are all such <span class="hw">merchandise</span> sold, as houses, lands, trades, places, honours, <span class="hw">preferments</span>, titles, countries, kingdoms, lusts, pleasures, and <span class="hw">delights of all sorts</span>, as <span class="hw">whores</span>, <span class="hw">bawds</span>, wives, husbands, children, masters, servants, lives, blood, bodies, souls, silver, gold, pearls, precious stones, <span class="hw">and what not</span>.`,
+zh:`"所以这市集中出售一切货物，比如房屋、田产、行业、官职、爵位、升迁、头衔、国家、王国、私欲、欢愉，以及各种享乐——譬如妓女、鸨母、妻子、丈夫、儿女、主人、仆人、性命、血、身体、灵魂、白银、黄金、珍珠、宝石，等等，应有尽有。"`,
+modern:`"Therefore at this fair all such merchandise is sold: houses, lands, trades, positions, honours, promotions, titles, countries, kingdoms, lusts, pleasures, and delights of every kind — including prostitutes, procuresses, wives, husbands, children, masters, servants, lives, blood, bodies, souls, silver, gold, pearls, precious stones, and so on."`,
+vocab:`<strong>merchandise</strong> — goods for sale (note 7) 商品、货物<br>
+<strong>preferments</strong> — <span class="tag tag-bible">BIBLICAL</span> promotions, esp. ecclesiastical (note 8) 升迁、教会职位晋升<br>
+<strong>whores</strong> — prostitutes 妓女<br>
+<strong>bawds</strong> — procuresses, women who run brothels (note 9) 鸨母、老鸨<br>
+<strong>and what not</strong> — and various other things; etc. (note 10) 等等、不一而足`,
+archaic:`"such X...as Y" = "X such as Y" — this structure survives in formal English.`,
+background:`<strong>THE most analyzable passage for your essay.</strong> Three angles:<br><br>
+(1) <strong>Accumulatio / enumeratio</strong> — rhetorical piling-up to overwhelm the reader. The list degrades by descent: respectable property (houses) → social ambition (preferments) → sin (lusts, whores) → the unspeakable (lives, blood, bodies, <strong>souls</strong>). The grammar treats a soul exactly like a house — that flattening IS the argument.<br><br>
+(2) <strong>"wives, husbands, children"</strong> placed among "whores, bawds" — even legitimate relationships become commodities in the fair's logic.<br><br>
+(3) <strong>"and what not"</strong> — bitter irony. After cataloguing the sale of human souls, Bunyan shrugs casually. The throwaway amplifies the horror.<br><br>
+<strong>Biblical model:</strong> <span class="bible-ref">Revelation 18:11-13</span> — the merchants of Babylon weep over lost trade: "gold, silver, precious stones... slaves, and <strong>souls of men</strong>." Bunyan's list mirrors this passage almost exactly.`
+},
+{num:"§3-⑦", text:`And, moreover, at this fair there is at all times to be seen <span class="hw">juggling</span>, cheats, games, plays, fools, <span class="hw">apes</span>, <span class="hw">knaves</span>, and <span class="hw">rogues</span>, and that of all sorts.`,
+zh:`"此外，在这市集中随时可以看见：变戏法骗术、欺诈、博戏、戏剧、蠢人、滑稽模仿者、无赖、恶棍，五花八门。"`,
+modern:`"Moreover, at this fair one can always see trickery, cheats, games, plays, fools, mimics, scoundrels, and rogues of every kind."`,
+vocab:`<strong>juggling</strong> — trickery, sleight-of-hand deception 戏法骗术 (not just acrobatic tossing)<br>
+<strong>apes</strong> — imitators, mimics (note 11) 模仿者<br>
+<strong>knaves</strong> — dishonest scoundrels 无赖<br>
+<strong>rogues</strong> — vagabonds, dishonest persons 恶棍、骗子`,
+archaic:``,
+background:`Puritans were deeply suspicious of theatre ("plays"). In 1642, Puritan Parliament <strong>closed all London theatres</strong> for 18 years. "Games, plays" appearing in this list of vices is not rhetorical exaggeration — it reflects genuine Puritan conviction.`
+},
+{num:"§3-⑧", text:`Here are to be seen too, and that for nothing, thefts, murders, <span class="hw">adulteries</span>, <span class="hw">false-swearers</span>, and that of a <span class="hw">bloodred colour</span>.`,
+zh:`"这里还可以看见——而且不要钱——盗窃、谋杀、通奸、作伪证者，且都是血红色的。"`,
+modern:`"Here one can also see — and free of charge — thefts, murders, adulteries, and perjurers, all of a blood-red colour."`,
+vocab:`<strong>for nothing</strong> — free of charge (note 12) 免费<br>
+<strong>adulteries</strong> — acts of marital infidelity 通奸<br>
+<strong>false-swearers</strong> — perjurers, those who swear false oaths 作伪证者<br>
+<strong>bloodred colour</strong> — vivid imagery of violent sin 血红色`,
+archaic:``,
+background:`<strong>"for nothing"</strong> is bitterly ironic: legitimate goods cost money, but <em>crimes are free</em>. The fair actively encourages evil because evil has no price barrier. "False-swearers" violates the 9th Commandment ("Thou shalt not bear false witness").`
+},
+{num:"§4-⑨", text:`And as in other fairs of less <span class="hw">moment</span>, there are the <span class="hw">several</span> <span class="hw">rows</span> and streets under their <span class="hw">proper</span> names, where such and such <span class="hw">wares are vended</span>; so here likewise... (<span class="hw">viz.</span> countries, and kingdoms,) where the wares of this fair are <span class="hw">soonest</span> to be found.`,
+zh:`"如同其他较小规模的市集中，有以名字区分的不同巷弄街道，各自卖各自的货物；这里也是一样……（也就是各个国家与王国），那里最容易找到这市集的货物。"`,
+modern:`"And as in other less important fairs, there are different rows and streets with their own names where particular goods are sold, so here too you have the proper places... (namely countries and kingdoms) where the wares are most easily found."`,
+vocab:`<strong>moment</strong> — <span class="tag tag-false">FALSE FRIEND</span> importance, weight (note 13) 重要性 (NOT "instant in time")<br>
+<strong>several</strong> — <span class="tag tag-false">FALSE FRIEND</span> different, various (note 14) 不同的 (NOT "more than two")<br>
+<strong>rows</strong> — alleys, narrow streets (note 15) 巷弄<br>
+<strong>proper</strong> — own, particular (note 16) 各自的<br>
+<strong>wares are vended</strong> — goods are sold (note 17); "vended" = sold 出售。Today's "vending machine" derives from this.<br>
+<strong>viz.</strong> — Latin <em>videlicet</em> = namely (note 18) 即、也就是<br>
+<strong>soonest</strong> — <span class="tag tag-false">FALSE FRIEND</span> most easily, most readily (note 19) 最容易地 (NOT "earliest")`,
+archaic:`<strong>viz.</strong> — the "z" is actually a medieval scribal abbreviation mark, not the letter z. Still used in academic/legal writing.<br>
+<strong>soonest</strong> = most easily — this sense is extinct in modern English.`,
+background:``
+},
+{num:"§4-⑩⑪", text:`Here is the Britain Row, the French Row, the Italian Row, the Spanish Row, the German Row, where several sorts of <span class="hw">vanities are to be sold</span>. But as in other fairs, some one <span class="hw">commodity</span> is the chief of all the fair, so <span class="hw">the ware of Rome</span> and her <span class="hw">merchandise is greatly promoted</span> in this fair; only our English nation, with some others, have taken a dislike <span class="hw">thereat</span>.`,
+zh:`"这里有不列颠巷、法兰西巷、意大利巷、西班牙巷、德意志巷，各处出售各色虚空之物。但正如其他市集，总有一种商品是主打——而在这市集中，'罗马的货物'及其商品被大肆推销；唯独我们英国及若干其他国家，对此表示厌恶。"`,
+modern:`"Here is the British Row, French Row, etc. But as in other fairs one commodity is chief, so the goods of Rome and her merchandise are greatly promoted here; only our English nation, with some others, have taken a dislike to it."`,
+vocab:`<strong>commodity</strong> — an article of trade 商品<br>
+<strong>the ware of Rome</strong> — <span class="tag tag-bible">BIBLICAL</span> an attack on the Roman Catholic Church's corruptions (note 20) 罗马天主教会的腐败<br>
+<strong>promoted</strong> — <span class="tag tag-false">FALSE FRIEND</span> publicized in order to sell (note 21) 为推销而宣传<br>
+<strong>thereat</strong> — <span class="tag tag-archaic">ARCHAIC</span> at that 对此`,
+archaic:`<strong>thereat</strong> — family: thereof, therein, therewith, therefrom. Still used in legal English.`,
+background:`<strong>The most directly anti-Catholic sentence in the chapter.</strong><br>
+"The ware of Rome" = indulgences (赎罪券), sale of church offices, holy relics — the corruptions that triggered Martin Luther's Reformation (1517).<br>
+"Our English nation... have taken a dislike thereat" = Henry VIII's break with Rome in 1534, establishing the Church of England.<br>
+"Some others" = other Protestant nations (Netherlands, Swiss cantons, northern German states).<br><br>
+Subtle note: Bunyan as a <em>Puritan</em> was also critical of the Church of England itself — he was jailed by the Anglican establishment. So "our English nation" carries both national pride and private reservation.`
+},
+{num:"§5-⑫", text:`Now, as I said, the way to the Celestial City lies just through this town, where this <span class="hw">lusty</span> fair is kept; and he that will go to the City, and yet not go through this town, <span class="hw">must needs</span> <span class="hw">go out of the World</span>.`,
+zh:`"如我所说，通往天城的路恰好穿过这座城，这热闹的市集就开在城中；凡要去天城的人，若想不经过此城，便只有离开这世界（即死亡）一途。"`,
+modern:`"As I said, the road to Heaven runs right through this town where this vigorous fair is held; and anyone who wants to reach Heaven without passing through this town would have to leave the world entirely — that is, die."`,
+vocab:`<strong>lusty</strong> — <span class="tag tag-false">FALSE FRIEND</span> full of vigour, bustling (note 23) 充满活力、兴旺热闹 (NOT "lustful/sexual")<br>
+<strong>must needs</strong> — <span class="tag tag-archaic">ARCHAIC</span> must necessarily (note 24) 必定、不得不<br>
+<strong>go out of the World</strong> — to leave worldly life, i.e., to die 离开世界=死亡`,
+archaic:`<strong>must needs</strong> — double emphasis: "needs" is an archaic adverb meaning "necessarily" (from OE <em>nēdes</em>). Shakespeare uses it too.<br>
+<strong>"he that will go"</strong> — "he that" = modern "he who".`,
+background:`<strong>Key theological proposition:</strong> No living Christian can avoid worldly temptation. You either pass THROUGH the fair (endure the test) or leave the world (die).<br><br>
+Directly echoes <span class="bible-ref">1 Corinthians 5:10</span>: Paul says if you want to avoid all sinners, "then must ye needs go out of the world" — Bunyan uses Paul's exact phrasing.<br>
+Also echoes <span class="bible-ref">John 17:15</span>: Jesus prays "I pray not that thou shouldest take them out of the world, but that thou shouldest keep them from the evil."`
+},
+{num:"§5-⑬⑭⑮", text:`The <span class="hw">Prince of princes</span> himself, when here, went through this town to his own country, and that upon a fair-day too; yea, and as I think it was <span class="hw">Beelzebub</span>, the chief lord of this fair, that invited him to buy of his vanities; yea, would have made him lord of the fair, would he but have done him <span class="hw">reverence</span> as he went through the town... Beelzebub had him from street to street, and showed him all the kingdoms of the world in a little time, that he might, if possible, <span class="hw">allure</span> that <span class="hw">Blessed One</span> to <span class="hw">cheapen</span> and buy some of his vanities. But he had no mind to the <span class="hw">merchandise</span>, and therefore left the town, without <span class="hw">laying out</span> so much as one <span class="hw">farthing</span> upon these vanities.`,
+zh:`"万王之王他自己，当年来此世时也曾穿过这城回他自己的国——正好是赶集那天；别西卜邀他购买虚空之物；更甚者，倘若他过城时肯向别西卜下拜，便愿立他为市集之主……别西卜带他走街串巷，瞬息间把世上万国都指给他看，企图引诱那位蒙福者讲价并购买些许虚空之物。但他对这些货物毫无兴趣，因此离开这城时连一文钱都没花。"`,
+modern:`"The Prince of princes (Jesus Christ) himself once passed through this town on his way to his own country (Heaven), on a fair-day. Beelzebub invited him to buy his vanities and offered to make him lord of the fair if he would worship him. Beelzebub led him from street to street, showing him all the kingdoms of the world, trying to entice that Blessed One to bargain for and buy his vanities. But Christ had no interest in the merchandise, and left without spending even a single farthing."`,
+vocab:`<strong>Prince of princes</strong> — <span class="tag tag-bible">BIBLICAL</span> Jesus Christ (note 25) 万王之王<br>
+<strong>reverence</strong> — deep respect, worship 敬拜、崇敬<br>
+<strong>allure</strong> — to tempt, entice toward something harmful 引诱、诱惑<br>
+<strong>that Blessed One</strong> — <span class="tag tag-bible">BIBLICAL</span> Jesus Christ (note 26) 蒙福者<br>
+<strong>cheapen</strong> — <span class="tag tag-false">FALSE FRIEND</span> to bargain for, to buy (note 27) 讲价、购买 (NOT "to degrade")<br>
+<strong>laying out</strong> — <span class="tag tag-archaic">ARCHAIC</span> spending (money) (note 28) 花费<br>
+<strong>farthing</strong> — <span class="tag tag-archaic">ARCHAIC</span> ¼ penny, the smallest British coin (note 29) 最小币值；"not one farthing" = nothing at all 一文不花`,
+archaic:`<strong>cheapen</strong> derives from OE <em>cēapian</em> (to trade/buy), cognate with German <em>kaufen</em> (to buy). Modern "cheap" evolved from "available for purchase" → "low-priced."<br>
+<strong>yea</strong> — emphatic "indeed/moreover," standard in KJV.`,
+background:`<strong>Direct allusion to the Temptation of Christ</strong> — <span class="bible-ref">Matthew 4:8-10 / Luke 4:5-8</span>:<br>
+"The devil taketh him up into an exceeding high mountain, and sheweth him all the kingdoms of the world, and the glory of them; And saith unto him, All these things will I give thee, if thou wilt fall down and worship me. Then saith Jesus, Get thee hence, Satan."<br><br>
+Bunyan maps this precisely: "buy of his vanities" = "all the kingdoms of the world"; "done him reverence" = "fall down and worship me." Christ refuses — "not one farthing." The pilgrims, by refusing to buy, are <strong>imitating Christ</strong>.<br><br>
+For your essay: Christ is the supreme anti-consumer. He walks through the ultimate marketplace and spends nothing. This is the highest model for the pilgrims' "We buy the Truth."`
+},
+{num:"§6-⑯", text:`Now these Pilgrims, as I said, must needs go through this fair. Well, so they did; but behold, even as they entered into the fair, all the people in the fair were <span class="hw">moved</span>, and the town itself as it were in a <span class="hw">hubbub</span> about them...`,
+zh:`"如我所说，这些朝圣者必须穿过这市集；他们也确实穿过去了；但请看，他们一进入市集，市集中所有人就都骚动起来，整座城仿佛因他们而陷入喧嚷……"`,
+modern:`"These pilgrims had to go through this fair. They did, but as soon as they entered, all the people were stirred up, and the town itself was in an uproar about them..."`,
+vocab:`<strong>moved</strong> — <span class="tag tag-false">FALSE FRIEND</span> stirred up, agitated (note 30) 被搅动、骚动 (NOT "emotionally moved")<br>
+<strong>hubbub</strong> — noisy confusion, uproar (note 31) 喧嚷骚动<br>
+<strong>behold</strong> — <span class="tag tag-bible">BIBLICAL</span> look! see! (a KJV attention-marker) 请看`,
+archaic:`"as it were" = "so to speak" — still used in formal English today.`,
+background:`Bunyan uses the Puritan sermon structure — "First... Secondly... Thirdly..." — to explain three reasons for the commotion. This numbered, catechetical rhythm reflects his identity as a preacher writing fiction.`
+},
+{num:"§7-⑰", text:`First, The Pilgrims were clothed with such kind of <span class="hw">raiment</span>, as was diverse from the raiment of any that traded in that fair. The people therefore of the fair made a great <span class="hw">gazing upon them</span>: some said they were fools, some they were <span class="hw">Bedlams</span>, and some they were <span class="hw">outlandish men</span>.`,
+zh:`"第一，朝圣者所穿的衣服与市集中任何买卖人的都迥然不同。市集中人大肆围观他们；有人说他们是傻子，有人说他们是疯子，有人说他们是异乡怪客。"`,
+modern:`"First, the pilgrims wore clothing different from anyone who traded in that fair. The people stared at them intensely: some called them fools, some madmen, and some foreigners."`,
+vocab:`<strong>raiment</strong> — <span class="tag tag-archaic">ARCHAIC</span> clothing, garments (biblical/literary) 衣着、服饰<br>
+<strong>gazing upon</strong> — staring at 凝视、盯着看<br>
+<strong>Bedlams</strong> — <span class="tag tag-archaic">ARCHAIC</span> madmen (note 33); from Bethlehem Hospital, London's famous asylum 疯子<br>
+<strong>outlandish men</strong> — <span class="tag tag-false">FALSE FRIEND</span> foreigners (note 34); originally "from out of the land" 外乡人 (NOT "bizarre")`,
+archaic:`<strong>Bedlam</strong> — Bethlehem Royal Hospital in London, the world's most famous asylum. The public paid to watch inmates as entertainment. Today "bedlam" = chaotic place.`,
+background:`Clothing difference symbolizes spiritual difference: <span class="bible-ref">Isaiah 61:10</span> ("clothed me with the garments of salvation"), <span class="bible-ref">Revelation 7:9,14</span> (the saved wear white robes "washed in the blood of the Lamb"). Puritans were also literally known for plain dress, provoking social mockery.`
+},
+{num:"§8-⑱", text:`Secondly, And as they wondered at their apparel, so they did likewise at their speech; for few could understand what they said; they naturally spoke <span class="hw">the language of Canaan</span>, but they that kept the fair were the men of this world; so that from one end of the fair to the other, they seemed <span class="hw">barbarians</span> each to the other.`,
+zh:`"第二，市集中人不仅对他们的衣着惊讶，对他们的言语也是如此；很少有人听得懂。朝圣者自然而然地说着'迦南的语言'，而办市集的人却是属世之人；所以从市集的这一端到那一端，两边彼此看来都像是蛮族。"`,
+modern:`"Second, they also wondered at the pilgrims' speech, since few could understand them. The pilgrims naturally spoke the language of Canaan, but the fair-people were men of this world; so each side seemed like barbarians to the other."`,
+vocab:`<strong>the language of Canaan</strong> — <span class="tag tag-bible">BIBLICAL</span> the speech of true believers; Canaan = the Promised Land = Palestine (note 35) 迦南的语言/真信徒的语言<br>
+<strong>barbarians</strong> — people speaking an unintelligible tongue 蛮族、语言不通者`,
+archaic:``,
+background:`<span class="bible-ref">Isaiah 19:18</span>: "five cities in the land of Egypt speak the language of Canaan." Canaan = the Holy Land; its "language" = the speech of the faithful.<br><br>
+<span class="bible-ref">1 Corinthians 14:11</span>: "If I know not the meaning of the voice, I shall be unto him that speaketh a barbarian." Greek <em>barbaros</em> originally = someone whose speech sounds like "bar-bar" (unintelligible).<br><br>
+The pilgrims speak Scripture; the worldly cannot understand. This is not a translation problem but an <strong>ontological gulf</strong> — two fundamentally different worldviews that share no common ground.`
+},
+{num:"§9-⑲", text:`Thirdly, But that which did not a little <span class="hw">amuse</span> the <span class="hw">merchandisers</span>, was, that these pilgrims <span class="hw">set very light by</span> all their wares; they cared not so much as to look upon them; and if they called upon them to buy, they would put their fingers in their ears, and cry, <em><span class="hw">Turn away mine eyes from beholding vanity</span></em>; and look upwards, signifying that their trade and traffic was in heaven.`,
+zh:`"第三，最使这些商人困惑不解的是，这些朝圣者将他们所有的货物视若敝屣——连看都不愿看；商人若叫他们来买，他们便用手指塞住耳朵，喊道：'求你叫我的眼目转离虚妄'；并仰望天空，表明他们的生意与买卖是在天上的。"`,
+modern:`"Third, what greatly puzzled the merchants was that these pilgrims regarded all their wares as worthless — they wouldn't even look at them. When called to buy, they stopped their ears and cried, 'Turn my eyes from looking at vanity!' — and looked upward, showing that their business was in heaven."`,
+vocab:`<strong>amuse</strong> — <span class="tag tag-false">FALSE FRIEND</span> to puzzle, perplex, bewilder 困惑、迷惑 (NOT "to entertain")<br>
+<strong>merchandisers</strong> — merchants 商人<br>
+<strong>set very light by</strong> — idiom: to regard as worthless (note 36) 视为毫无价值<br>
+<strong>Turn away mine eyes from beholding vanity</strong> — <span class="tag tag-bible">BIBLICAL</span> direct quotation from <span class="bible-ref">Psalm 119:37</span><br>
+<strong>trade and traffic</strong> — dealings, business (note 37) 交易、生意`,
+archaic:`<strong>mine eyes</strong> — "mine" before vowels, "my" before consonants (mine eyes / my heart). Standard in KJV, now obsolete.`,
+background:`Four biblical layers compressed into one sentence:<br>
+(1) <span class="bible-ref">Psalm 119:37</span> — "Turn away mine eyes from beholding vanity; and quicken thou me in thy way." Direct quotation.<br>
+(2) <span class="bible-ref">Acts 7:57</span> — the crowd "stopped their ears" against Stephen's preaching. Bunyan INVERTS it: here the righteous stop their ears against temptation.<br>
+(3) <span class="bible-ref">Philippians 3:20</span> — "our conversation [= citizenship/way of life] is in heaven." Bunyan renders "conversation" as "trade and traffic" — actually MORE accurate than the KJV translation.<br>
+(4) <span class="bible-ref">Deuteronomy 27:16</span> — "setteth light by his father" — the idiom "set light by" has biblical roots.<br><br>
+<strong>Essay point:</strong> The pilgrims don't just <em>quote</em> Scripture — they <em>speak</em> it as their native tongue. Every phrase they utter is biblical. They are <em>constituted</em> by the Word.`
+},
+{num:"§10-⑳", text:`One chanced mockingly, <span class="hw">beholding the carriage</span> of the men, to say unto them, <em>What will ye buy?</em> But they, looking <span class="hw">gravely</span> upon him, said, <em><span class="hw">We buy the Truth</span></em>.`,
+zh:`"有一个人讥讽地观察着他们的举止，问道：'你们要买什么？'他们郑重地看着他，答道：'我们买真理。'"`,
+modern:`"One person, mockingly observing the men's demeanour, said to them, 'What will you buy?' But they, looking seriously at him, answered, 'We buy the Truth.'"`,
+vocab:`<strong>beholding the carriage</strong> — "carriage" = <span class="tag tag-false">FALSE FRIEND</span> bearing, demeanour, manner (note 38) 举止、风度 (NOT "vehicle")<br>
+<strong>gravely</strong> — seriously, solemnly 严肃地、郑重地<br>
+<strong>We buy the Truth</strong> — <span class="tag tag-bible">BIBLICAL</span> from <span class="bible-ref">Proverbs 23:23</span>: "Buy the truth, and sell it not"`,
+archaic:`<strong>ye</strong> = you (subject/plural). Object form = "you." Shakespeare: "What say ye?"`,
+background:`<strong>THE thematic heart of the entire chapter.</strong><br><br>
+<span class="bible-ref">Proverbs 23:23</span>: "Buy the truth, and sell it not; also wisdom, and instruction, and understanding."<br><br>
+Note the one-way grammar: Truth may be BOUGHT but never SOLD. Once acquired, it leaves the marketplace forever. The pilgrims accept the language of commerce ("buy") but make the one transaction that breaks the cycle of exchange. This single sentence is the best thesis-anchor for your essay.`
+},
+{num:"§10-㉑", text:`At that, there was an occasion taken to <span class="hw">despise</span> the men the more; some <span class="hw">mocking</span>, some <span class="hw">taunting</span>, some speaking <span class="hw">reproachfully</span>, and some calling upon others to <span class="hw">smite</span> them. At last things came to a <span class="hw">hubbub</span>, and great <span class="hw">stir</span> in the fair, <span class="hw">insomuch</span> that all order was <span class="hw">confounded</span>.`,
+zh:`"听到这话，他们便借机更加鄙视这些人；有人嘲笑、有人讥讽、有人责骂、有人煽动别人去殴打他们。最终事情演变为大骚动，市集中一片喧嚷，以至秩序全然崩溃。"`,
+modern:`"This gave them an excuse to despise the men even more — some mocking, some taunting, some speaking abusively, some urging others to hit them. Finally things became an uproar, a great commotion in the fair, so much so that all order was thrown into confusion."`,
+vocab:`<strong>despise</strong> — to regard with contempt 鄙视<br>
+<strong>reproachfully</strong> — in a blaming, rebuking manner 责备地<br>
+<strong>smite</strong> — <span class="tag tag-bible">BIBLICAL</span> to strike, hit 击打<br>
+<strong>stir</strong> — commotion, disturbance 骚动<br>
+<strong>insomuch</strong> — to such an extent that 以至于<br>
+<strong>confounded</strong> — thrown into confusion 被搅乱`,
+archaic:`<strong>smite</strong> — past tense "smote," past participle "smitten." Standard KJV word for striking.`,
+background:`Echoes <span class="bible-ref">Acts 17:6</span>: "These that have turned the world upside down are come hither also." True believers inevitably disturb worldly order.`
+},
+{num:"§11-㉒㉓", text:`Now was word <span class="hw">presently</span> brought to the great one of the fair, who quickly came down, and <span class="hw">deputed</span> some of his most trusty friends to take these men into <span class="hw">examination</span>, about whom the fair was almost <span class="hw">overturned</span>. So the men were brought to examination; and they that <span class="hw">sat upon them</span>, asked <span class="hw">whence</span> they came, <span class="hw">whither</span> they went, and what they did there in such an unusual garb?`,
+zh:`"消息立刻传到市集大头目耳中，他迅速赶来，委派亲信去审问这两个差点把市集搅翻的人。两人被带去受审；坐堂审讯他们的人问他们：从何处来？往何处去？穿着这身奇装异服在此做什么？"`,
+modern:`"Word was immediately brought to the chief of the fair, who came down quickly and appointed trusted men to interrogate these men, about whom the fair was nearly overturned. They were brought to interrogation; the judges asked where they came from, where they were going, and why they were dressed so strangely."`,
+vocab:`<strong>presently</strong> — <span class="tag tag-false">FALSE FRIEND</span> immediately 立即 (NOT "currently")<br>
+<strong>deputed</strong> — appointed, designated 委派<br>
+<strong>examination</strong> — investigation, interrogation (note 39) 审问、盘查<br>
+<strong>overturned</strong> — thrown into chaos 被搅翻<br>
+<strong>sat upon them</strong> — <span class="tag tag-archaic">ARCHAIC</span> idiom: sat in judgement on them (note 40) 坐堂审讯<br>
+<strong>whence</strong> — <span class="tag tag-archaic">ARCHAIC</span> from where 从何处<br>
+<strong>whither</strong> — <span class="tag tag-archaic">ARCHAIC</span> to where 往何处`,
+archaic:`<strong>whence/whither</strong> — paired archaic interrogatives. Family: hence/thence (from here/there), hither/thither (to here/there).`,
+background:`"Overturned" echoes <span class="bible-ref">Acts 17:6</span> — "turned the world upside down." Legal language ("examination," "deputed," "sat upon them") mimics a real court — but the court is corrupt.`
+},
+{num:"§11-㉓cont", text:`The men told them, that they were <span class="hw">pilgrims and strangers in the world</span>, and that they were going to their own country, which was the <span class="hw">heavenly Jerusalem</span>; and that they had <span class="hw">given none occasion</span> to the men of the town... thus to abuse them, and to <span class="hw">let</span> them in their journey. Except it was, for that, when one asked them what they would buy, they said, they would buy the Truth.`,
+zh:`"两人答道，他们是世上的朝圣者和客旅，正要回他们自己的国——天上的耶路撒冷；他们并未给任何理由让人这样虐待、阻碍他们的旅程。除非是因为他们回答说要'买真理'。"`,
+modern:`"The men said they were pilgrims and strangers in the world, going to their own country — the heavenly Jerusalem — and they had given no reason for the abuse or the hindrance of their journey, except that when asked what they would buy, they said they would buy the Truth."`,
+vocab:`<strong>pilgrims and strangers</strong> — <span class="tag tag-bible">BIBLICAL</span> direct from <span class="bible-ref">Hebrews 11:13</span> 朝圣者和客旅<br>
+<strong>heavenly Jerusalem</strong> — <span class="tag tag-bible">BIBLICAL</span> Heaven (<span class="bible-ref">Hebrews 12:22</span>) 天上的耶路撒冷<br>
+<strong>given none occasion</strong> — provided no cause/reason 没有给任何理由<br>
+<strong>let</strong> — <span class="tag tag-false">FALSE FRIEND</span> to hinder, obstruct (note 42) 阻碍 (the OPPOSITE of modern "allow")`,
+archaic:`<strong>let</strong> = hinder. This opposite-meaning is extinct EXCEPT in tennis: "let ball" = a serve obstructed by the net (replay required). One of the most dangerous false friends in Early Modern English.`,
+background:`<span class="bible-ref">Hebrews 11:13</span>: "confessed that they were strangers and pilgrims on the earth." The spiritual identity of believers — temporary residents, true home in heaven.<br>
+<span class="bible-ref">Hebrews 12:22</span>: "ye are come unto... the heavenly Jerusalem."<br><br>
+The pilgrims' self-description is entirely composed of Scripture. Their identity IS biblical language.`
+},
+{num:"§12-㉕", text:`Therefore they took them, and beat them, and <span class="hw">besmeared</span> them with dirt, and put them into the <span class="hw">cage</span>, that they might be made a <span class="hw">spectacle</span> to all the men of the fair.`,
+zh:`"于是他们把这两人抓起来，痛打一顿，涂抹上污物，关进栅笼，使他们成为整个市集众人围观的对象。"`,
+modern:`"So they seized them, beat them, smeared them with dirt, and put them in a cage to make them a public spectacle for all the fair."`,
+vocab:`<strong>besmeared</strong> — smeared with dirty substance (note 43) 涂抹脏污<br>
+<strong>cage</strong> — a barred cell for confining prisoners (note 44) 栅笼<br>
+<strong>spectacle</strong> — a public display, a sight to be stared at 公开展示、围观对象`,
+archaic:``,
+background:`<strong>"Made a spectacle"</strong> — directly from <span class="bible-ref">1 Corinthians 4:9</span>: "we are made a spectacle unto the world, and to angels, and to men." Greek original: <em>theatron</em> (= theatre). Paul describes apostles as actors on a stage of suffering. Bunyan applies this to his pilgrims.`
+},
+{num:"§13-㉖", text:`There therefore they lay for some time, and were made the objects of any man's sport, or <span class="hw">malice</span>, or revenge, the great ones of the fair laughing <span class="hw">still</span> at all that befell them. But the men being patient, and <span class="hw">not rendering railing for railing</span>, but <span class="hw">contrariwise</span>, blessing, and giving good words for bad, and <span class="hw">kindness for injuries done</span>...`,
+zh:`"于是他们被关了一段时间，成了任何人取乐、泄恨、报复的对象，市集大人物们始终讥笑不止。但这两人忍耐着，不以恶言报恶言，反倒祝福；以善言回应恶语，以恩慈回应伤害……"`,
+modern:`"They lay there for some time, targets of mockery, malice, and revenge, with the fair's leaders continually laughing at everything that happened to them. But the men were patient, not returning abuse for abuse, but on the contrary, blessing — returning good words for bad, and kindness for injuries."`,
+vocab:`<strong>malice</strong> — ill will, desire to harm 恶意、怨毒<br>
+<strong>still</strong> — <span class="tag tag-false">FALSE FRIEND</span> always, continually (note 45) 始终不停 (NOT "nevertheless")<br>
+<strong>not rendering railing for railing</strong> — <span class="tag tag-bible">BIBLICAL</span> direct from <span class="bible-ref">1 Peter 3:9</span>; railing = bitter abusive speech 不以恶言报恶言<br>
+<strong>contrariwise</strong> — on the contrary 相反地<br>
+<strong>kindness for injuries done</strong> — returning kindness for harm 以善报怨`,
+archaic:`<strong>"contrariwise"</strong> — an unusual adverb Bunyan takes directly from the KJV text of 1 Peter 3:9.`,
+background:`Near-verbatim quotation of <span class="bible-ref">1 Peter 3:9</span>: "Not rendering evil for evil, or railing for railing: but contrariwise blessing."<br>
+Also echoes <span class="bible-ref">Romans 12:14, 21</span>: "Bless them which persecute you... Be not overcome of evil, but overcome evil with good."<br>
+And <span class="bible-ref">Matthew 5:44</span> (Sermon on the Mount): "Love your enemies, bless them that curse you."<br><br>
+<strong>Key point:</strong> Their non-retaliation IS their witness. It converts people (next sentence).`
+},
+{num:"§13-㉗", text:`...some men in the fair that were more observing, and less prejudiced than the rest, began to check and blame the <span class="hw">baser sort</span> for their continual abuses... they, therefore, in angry manner, <span class="hw">let fly at</span> them again, counting them as bad as the men in the cage, and telling them that they seemed <span class="hw">confederates</span>, and should be made <span class="hw">partakers</span> of their misfortunes.`,
+zh:`"……市集中有些观察更细、偏见较少的人，开始责备那些卑劣之徒不断虐待朝圣者；那些人便恼羞成怒，转而猛烈攻击这些辩护者，把他们也视为同伙，说应一同遭难。"`,
+modern:`"Some fairer-minded men in the fair began to rebuke the baser sort for their abuse. These, in anger, attacked them too, calling them accomplices of the pilgrims who should share their misfortunes."`,
+vocab:`<strong>baser sort</strong> — the lower, more vulgar kind of people 卑劣之辈<br>
+<strong>let fly at</strong> — to attack vigorously (note 47) 猛烈攻击<br>
+<strong>confederates</strong> — allies, accomplices 同伙<br>
+<strong>partakers</strong> — sharers, participants 分担者`,
+archaic:``,
+background:`Echoes <span class="bible-ref">Matthew 10:25</span>: "If they have called the master of the house Beelzebub, how much more shall they call them of his household?" — sympathize with believers and you become a target too. One of these sympathizers becomes <strong>Hopeful</strong>.`
+},
+{num:"§13-㉘", text:`The other replied, that for <span class="hw">aught</span> they could see, the men were quiet, and <span class="hw">sober</span>, and intended nobody any harm; and that there were many that traded in their fair, that were more worthy to be put into the cage, yea, and <span class="hw">pillory</span> too.`,
+zh:`"那些人回应说，据他们所见，这两人安静稳重，无意伤害任何人；市集中有许多人倒更该被关笼，甚至上颈手枷示众。"`,
+modern:`"The others replied that from what they could see, the men were quiet, sensible, and harmless; and many traders in the fair were more deserving of the cage — and the pillory too."`,
+vocab:`<strong>aught</strong> — <span class="tag tag-archaic">ARCHAIC</span> anything 任何事<br>
+<strong>sober</strong> — serious, self-controlled, sensible 冷静的、端庄的 (not just "not drunk")<br>
+<strong>pillory</strong> — a wooden frame clamping head and hands for public humiliation 颈手枷`,
+archaic:``,
+background:`The <strong>pillory</strong> was a real punishment in 17th-century England. Many Puritan preachers suffered it. This detail carries autobiographical weight for Bunyan's readers.`
+},
+{num:"§14-㉙㉚", text:`Thus, after <span class="hw">divers</span> words had passed on both sides... they <span class="hw">fell to some blows</span> among themselves... Then were these two poor men brought before their examiners again, and there charged as being guilty of the <span class="hw">late</span> hubbub... So they beat them <span class="hw">pitifully</span>, and <span class="hw">hanged irons upon them</span>, and led them in <span class="hw">chains up and down the fair</span>, for an example and a terror to others...`,
+zh:`"于是双方争辩几番后……市集中人自己人间动起手来……这两个可怜人又被带去受审，被控为新近骚乱的罪魁。他们便残酷地殴打他们，给他们戴上铁镣，用锁链拴着在市集中游街示众，作为警戒威吓……"`,
+modern:`"After several exchanges of words on both sides, the crowd began fighting among themselves. Then the two poor men were brought before the judges again, charged with causing the recent riot. They beat them mercilessly, put iron shackles on them, and led them in chains through the fair as a warning and terror to others."`,
+vocab:`<strong>divers</strong> — <span class="tag tag-false">FALSE FRIEND</span> several, various (note 48) 若干 (NOT "diverse")<br>
+<strong>fell to some blows</strong> — began fighting 动起手来<br>
+<strong>late</strong> — <span class="tag tag-false">FALSE FRIEND</span> recent 最近的 (NOT "tardy/deceased")<br>
+<strong>pitifully</strong> — <span class="tag tag-false">FALSE FRIEND</span> pitilessly, mercilessly (note 49) 残酷地 (the OPPOSITE of modern meaning!)<br>
+<strong>hanged irons upon them</strong> — put iron fetters/chains on them 戴上铁镣<br>
+<strong>chains up and down the fair</strong> — led in chains through the fair as public humiliation 锁链游街示众`,
+archaic:`<strong>pitifully</strong> is the most extreme false friend in this text — it means the exact OPPOSITE of what it looks like.`,
+background:`Echoes <span class="bible-ref">Acts 16:22-24</span> — Paul and Silas beaten, chained, and imprisoned in Philippi. Public humiliation before execution was standard in Roman and medieval practice. Bunyan's scene mirrors the Smithfield burnings (16th-century Mary I executed Protestants there).`
+},
+{num:"§14-㉛", text:`But Christian and Faithful behaved themselves yet more wisely, and received the <span class="hw">ignominy</span> and shame that was cast upon them, with so much <span class="hw">meekness</span> and patience, that it won to their side (though but few in comparison of the rest) several of the men in the fair.`,
+zh:`"但基督徒和忠信表现得更加智慧，他们以极大的温顺和忍耐承受加在身上的耻辱，因此赢得了市集中几个人归到他们这一方（虽然与众人相比为数不多）。"`,
+modern:`"But Christian and Faithful behaved even more wisely, receiving the public shame with such meekness and patience that they won over several people in the fair — though only a few compared to the whole."`,
+vocab:`<strong>ignominy</strong> — public shame, disgrace, dishonour 耻辱、屈辱<br>
+<strong>meekness</strong> — <span class="tag tag-bible">BIBLICAL</span> gentle patience without resentment 温顺、谦和 (<span class="bible-ref">Matthew 5:5</span>: "Blessed are the meek")`,
+archaic:``,
+background:`<span class="bible-ref">Matthew 5:5</span> (Beatitudes): "Blessed are the meek: for they shall inherit the earth."<br><br>
+<strong>"Won to their side several of the men"</strong> — martyrdom as evangelism. Tertullian (c. 200 AD): <em>"Sanguis martyrum semen Christianorum"</em> — "The blood of martyrs is the seed of the Church." One of these converts is <strong>Hopeful</strong>, who replaces Faithful after his death.`
+},
+{num:"§14-㉜", text:`This put the other party yet into greater rage, <span class="hw">insomuch</span> that they <span class="hw">concluded</span> the death of these two men. Wherefore they threatened that the cage nor irons should serve their turn, but that they should die, for the abuse they had done, and for <span class="hw">deluding</span> the men of the fair.`,
+zh:`"这使得另一方更加恼怒，以至于他们决意要这两人死。因此他们扬言：单是栅笼和铁镣已不够，这两人必须处死——为他们所行的恶事，以及他们对市集中人的迷惑。"`,
+modern:`"This enraged the other side even more, so much that they resolved to kill these two men. They declared that the cage and irons would not suffice — the men must die for the disturbance they had caused and for deceiving the people of the fair."`,
+vocab:`<strong>concluded</strong> — resolved, came to a decision (note 50) 决定<br>
+<strong>deluding</strong> — deceiving, misleading 欺骗、迷惑<br>
+<strong>serve their turn</strong> — suffice for their purpose 满足其目的`,
+archaic:`<strong>wherefore</strong> = therefore. Famous misunderstanding: Juliet's "Wherefore art thou Romeo?" = "WHY are you Romeo?" not "Where are you?"`,
+background:`<strong>Dramatic irony:</strong> the charge of "deluding the men of the fair" is precisely backwards — Beelzebub's fair is the real delusion; the pilgrims merely revealed it. This is the standard accusation against early Christians (cf. <span class="bible-ref">Luke 23:14</span>: "perverteth the people").<br><br>
+<strong>This sentence sets up Faithful's martyrdom</strong> — the next chapter's trial and execution.`
+}
+];
+
+// ===== RENDER PASSAGES =====
+function renderPassages() {
+  const c = document.getElementById('passage-container');
+  c.innerHTML = passages.map((p,i) => `
+<div class="passage-block" onclick="this.classList.toggle('open')">
+  <div class="passage-header">
+    <span class="passage-num">${p.num}</span>
+    <div class="passage-text">${p.text}</div>
+    <span class="passage-toggle">▾</span>
+  </div>
+  <div class="passage-body">
+    <div class="analysis-group">
+      <div class="analysis-label">Modern English</div>
+      <div class="analysis-content"><span class="modern-eng">${p.modern}</span></div>
+    </div>
+    <div class="analysis-group">
+      <div class="analysis-label">中文翻译</div>
+      <div class="analysis-content">${p.zh}</div>
+    </div>
+    <div class="analysis-group">
+      <div class="analysis-label">Key Vocabulary 重点词汇</div>
+      <div class="analysis-content">${p.vocab}</div>
+    </div>
+    ${p.archaic ? `<div class="analysis-group">
+      <div class="analysis-label">Archaic Grammar 古英语用法</div>
+      <div class="analysis-content">${p.archaic}</div>
+    </div>` : ''}
+    ${p.background ? `<div class="analysis-group">
+      <div class="analysis-label">Background & Allusions 背景典故</div>
+      <div class="analysis-content">${p.background}</div>
+    </div>` : ''}
+  </div>
+</div>`).join('');
+}
+
+// ===== VOCABULARY DATA =====
+const vocabData = [
+{w:"vanity",cat:"false",def:`<span class="tag tag-false">FALSE FRIEND</span> <strong>Bunyan:</strong> emptiness, futility, worthlessness 虚空、虚妄 | <strong>Modern:</strong> conceit, self-love 自负。From Hebrew <em>hevel</em> (breath/vapour) via Ecclesiastes 1:2.`},
+{w:"presently",cat:"false",def:`<span class="tag tag-false">FALSE FRIEND</span> <strong>Bunyan:</strong> immediately, at once 立即 | <strong>Modern:</strong> currently 目前`},
+{w:"lusty",cat:"false",def:`<span class="tag tag-false">FALSE FRIEND</span> <strong>Bunyan:</strong> full of vigour, bustling 充满活力、兴旺 | <strong>Modern:</strong> full of sexual desire 色欲的`},
+{w:"cheapen",cat:"false",def:`<span class="tag tag-false">FALSE FRIEND</span> <strong>Bunyan:</strong> to bargain for, to buy 讲价、购买 | <strong>Modern:</strong> to lower value, degrade 贬低。From OE <em>cēapian</em>, cognate with German <em>kaufen</em>.`},
+{w:"amuse",cat:"false",def:`<span class="tag tag-false">FALSE FRIEND</span> <strong>Bunyan:</strong> to puzzle, bewilder 困惑 | <strong>Modern:</strong> to entertain 逗乐`},
+{w:"let",cat:"false",def:`<span class="tag tag-false">FALSE FRIEND</span> <strong>Bunyan:</strong> to hinder, obstruct 阻碍 | <strong>Modern:</strong> to allow 允许。Survives only in tennis "let ball."`},
+{w:"pitifully",cat:"false",def:`<span class="tag tag-false">FALSE FRIEND</span> <strong>Bunyan:</strong> pitilessly, mercilessly 残酷地 | <strong>Modern:</strong> in a pitiful way 可怜地。The OPPOSITE meaning!`},
+{w:"divers",cat:"false",def:`<span class="tag tag-false">FALSE FRIEND</span> <strong>Bunyan:</strong> several, various 若干 | <strong>Modern:</strong> diverse = different in kind`},
+{w:"late",cat:"false",def:`<span class="tag tag-false">FALSE FRIEND</span> <strong>Bunyan:</strong> recent 最近的 | <strong>Modern:</strong> tardy; deceased`},
+{w:"still",cat:"false",def:`<span class="tag tag-false">FALSE FRIEND</span> <strong>Bunyan:</strong> always, continually 始终不停 | <strong>Modern:</strong> nevertheless 仍然`},
+{w:"soonest",cat:"false",def:`<span class="tag tag-false">FALSE FRIEND</span> <strong>Bunyan:</strong> most easily, most readily 最容易地 | <strong>Modern:</strong> earliest 最早`},
+{w:"moment",cat:"false",def:`<span class="tag tag-false">FALSE FRIEND</span> <strong>Bunyan:</strong> importance, weight 重要性 | <strong>Modern:</strong> instant in time 时刻`},
+{w:"carriage",cat:"false",def:`<span class="tag tag-false">FALSE FRIEND</span> <strong>Bunyan:</strong> bearing, demeanour 举止、风度 | <strong>Modern:</strong> vehicle 马车`},
+{w:"moved",cat:"false",def:`<span class="tag tag-false">FALSE FRIEND</span> <strong>Bunyan:</strong> stirred up, agitated 骚动 | <strong>Modern:</strong> emotionally touched 感动`},
+{w:"promoted",cat:"false",def:`<span class="tag tag-false">FALSE FRIEND</span> <strong>Bunyan:</strong> publicized in order to sell 为推销而宣传 | <strong>Modern:</strong> elevated in rank 晋升`},
+{w:"outlandish",cat:"false",def:`<span class="tag tag-false">FALSE FRIEND</span> <strong>Bunyan:</strong> foreign, alien 外乡的、外来的 | <strong>Modern:</strong> bizarre, strange 古怪的`},
+{w:"several",cat:"false",def:`<span class="tag tag-false">FALSE FRIEND</span> <strong>Bunyan:</strong> different, various 不同的 | <strong>Modern:</strong> more than two but not very many`},
+{w:"beareth",cat:"archaic",def:`<span class="tag tag-archaic">ARCHAIC</span> bears (3rd-person -eth = modern -s) 得名为、被称为`},
+{w:"cometh",cat:"archaic",def:`<span class="tag tag-archaic">ARCHAIC</span> comes 来到`},
+{w:"'tis",cat:"archaic",def:`<span class="tag tag-archaic">ARCHAIC</span> contraction of "it is." Family: 'twas, 'twere, 'twill`},
+{w:"thither",cat:"archaic",def:`<span class="tag tag-archaic">ARCHAIC</span> to that place 到那里。Triad: hither (to here), thither (to there), whither (to where)`},
+{w:"whither",cat:"archaic",def:`<span class="tag tag-archaic">ARCHAIC</span> to where 往何处`},
+{w:"whence",cat:"archaic",def:`<span class="tag tag-archaic">ARCHAIC</span> from where 从何处`},
+{w:"wherein",cat:"archaic",def:`<span class="tag tag-archaic">ARCHAIC</span> in which 在其中。Family: herein, therein, whereby, whereof`},
+{w:"thereat",cat:"archaic",def:`<span class="tag tag-archaic">ARCHAIC</span> at that 对此`},
+{w:"wherefore",cat:"archaic",def:`<span class="tag tag-archaic">ARCHAIC</span> therefore; for what reason 因此；为何`},
+{w:"agone",cat:"archaic",def:`<span class="tag tag-archaic">ARCHAIC</span> ago 以前`},
+{w:"yea",cat:"archaic",def:`<span class="tag tag-archaic">ARCHAIC</span> yes; indeed; moreover 是的、而且`},
+{w:"ye",cat:"archaic",def:`<span class="tag tag-archaic">ARCHAIC</span> you (subject, plural) 你们`},
+{w:"mine (before vowels)",cat:"archaic",def:`<span class="tag tag-archaic">ARCHAIC</span> my (used before vowel sounds: "mine eyes" vs "my heart") 我的`},
+{w:"smite",cat:"archaic",def:`<span class="tag tag-archaic">ARCHAIC</span> to strike, hit 击打 (past: smote; pp: smitten)`},
+{w:"raiment",cat:"archaic",def:`<span class="tag tag-archaic">ARCHAIC</span> clothing, garments 衣着（圣经常用）`},
+{w:"must needs",cat:"archaic",def:`<span class="tag tag-archaic">ARCHAIC</span> must necessarily 必定、不得不`},
+{w:"aught",cat:"archaic",def:`<span class="tag tag-archaic">ARCHAIC</span> anything 任何事物`},
+{w:"vended",cat:"archaic",def:`<span class="tag tag-archaic">ARCHAIC</span> sold 出售 (→ modern "vending machine")`},
+{w:"viz.",cat:"archaic",def:`<span class="tag tag-archaic">ARCHAIC</span> Latin <em>videlicet</em> = namely 即、也就是`},
+{w:"sat upon them",cat:"archaic",def:`<span class="tag tag-archaic">ARCHAIC</span> idiom: sat in judgement on them 坐堂审讯`},
+{w:"laying out",cat:"archaic",def:`<span class="tag tag-archaic">ARCHAIC</span> spending (money) 花费`},
+{w:"farthing",cat:"archaic",def:`<span class="tag tag-archaic">ARCHAIC</span> ¼ penny — the smallest coin 最小币值；"not one farthing" = nothing at all`},
+{w:"insomuch",cat:"archaic",def:`<span class="tag tag-archaic">ARCHAIC</span> to such an extent that 以至于`},
+{w:"contrariwise",cat:"archaic",def:`<span class="tag tag-archaic">ARCHAIC</span> on the contrary 相反地`},
+{w:"Bedlams",cat:"archaic",def:`<span class="tag tag-archaic">ARCHAIC</span> madmen 疯子。From Bethlehem Hospital, London's asylum. Today "bedlam" = chaos.`},
+{w:"besmeared",cat:"archaic",def:`<span class="tag tag-archaic">ARCHAIC</span> smeared with dirty substance 涂抹脏污`},
+{w:"let fly at",cat:"archaic",def:`<span class="tag tag-archaic">ARCHAIC</span> to attack vigorously 猛烈攻击`},
+{w:"pilgrim",cat:"bible",def:`<span class="tag tag-bible">BIBLICAL</span> a religious traveler; spiritual seeker 朝圣者、天路客`},
+{w:"Celestial City",cat:"bible",def:`<span class="tag tag-bible">BIBLICAL</span> Heaven, the New Jerusalem 天城`},
+{w:"heavenly Jerusalem",cat:"bible",def:`<span class="tag tag-bible">BIBLICAL</span> Heaven (Hebrews 12:22) 天上的耶路撒冷`},
+{w:"the language of Canaan",cat:"bible",def:`<span class="tag tag-bible">BIBLICAL</span> the speech of true believers (Isaiah 19:18) 迦南的语言`},
+{w:"Prince of princes",cat:"bible",def:`<span class="tag tag-bible">BIBLICAL</span> Jesus Christ 万王之王`},
+{w:"that Blessed One",cat:"bible",def:`<span class="tag tag-bible">BIBLICAL</span> Jesus Christ 蒙福者`},
+{w:"Beelzebub",cat:"bible",def:`<span class="tag tag-bible">BIBLICAL</span> Satan, "lord of the flies" 别西卜 (Matthew 12:24)`},
+{w:"Apollyon",cat:"bible",def:`<span class="tag tag-bible">BIBLICAL</span> "the Destroyer" 亚玻伦 (Revelation 9:11)`},
+{w:"Legion",cat:"bible",def:`<span class="tag tag-bible">BIBLICAL</span> a multitude of demons 群魔 (Mark 5:9)`},
+{w:"meekness",cat:"bible",def:`<span class="tag tag-bible">BIBLICAL</span> humble patience without resentment 温顺 (Matthew 5:5 "Blessed are the meek")`},
+{w:"railing",cat:"bible",def:`<span class="tag tag-bible">BIBLICAL</span> bitter abusive speech 恶言咒骂`},
+{w:"ignominy",cat:"bible",def:`<span class="tag tag-bible">BIBLICAL</span> public shame, disgrace 耻辱、屈辱`},
+{w:"preferments",cat:"bible",def:`<span class="tag tag-bible">BIBLICAL</span> promotions, esp. ecclesiastical 升迁（尤指教会职位）`},
+{w:"the ware of Rome",cat:"bible",def:`<span class="tag tag-bible">BIBLICAL</span> Roman Catholic corruptions (indulgences, sale of offices) 罗马天主教腐败`},
+{w:"merchandise",cat:"bible",def:`<span class="tag tag-bible">BIBLICAL</span> goods for sale 商品、货物`},
+{w:"bawds",cat:"bible",def:`<span class="tag tag-bible">BIBLICAL</span> procuresses 鸨母`},
+{w:"barbarians",cat:"bible",def:`<span class="tag tag-bible">BIBLICAL</span> those speaking unintelligible tongue 蛮族 (1 Corinthians 14:11)`},
+];
+
+function renderVocab(filter) {
+  const c = document.getElementById('vocab-container');
+  const items = filter === 'all' ? vocabData : vocabData.filter(v => v.cat === filter);
+  c.innerHTML = items.map(v => `
+<div class="vocab-card">
+  <div class="vocab-word">${v.w}</div>
+  <div class="vocab-def">${v.def}</div>
+</div>`).join('');
+}
+function filterVocab(cat) {
+  document.querySelectorAll('#sec-vocab .filter-pill').forEach(p => p.classList.remove('active'));
+  event.target.classList.add('active');
+  renderVocab(cat);
+}
+
+// ===== BIBLICAL ALLUSIONS =====
+const bibleData = [
+{phrase:"Vanity / All is vanity",source:"Ecclesiastes 1:2",orig:`"Vanity of vanities; all is vanity"`,func:"Names the town and establishes the central judgment on worldly pursuits"},
+{phrase:"Lighter than vanity",source:"Psalm 62:9",orig:`"altogether lighter than vanity"`,func:"Hyperbolic condemnation: the town is emptier than emptiness itself"},
+{phrase:"We buy the Truth",source:"Proverbs 23:23",orig:`"Buy the truth, and sell it not"`,func:"The thematic heart — truth is the one good that leaves the marketplace forever"},
+{phrase:"Turn away mine eyes from beholding vanity",source:"Psalm 119:37",orig:`exact quotation`,func:"Pilgrims speak Scripture as native language"},
+{phrase:"The language of Canaan",source:"Isaiah 19:18",orig:`"speak the language of Canaan"`,func:"Believers speak a spiritual language the worldly cannot understand"},
+{phrase:"Pilgrims and strangers in the world",source:"Hebrews 11:13",orig:`"strangers and pilgrims on the earth"`,func:"Defines Christian identity: temporary residents, true home in heaven"},
+{phrase:"The heavenly Jerusalem",source:"Hebrews 12:22",orig:`"the heavenly Jerusalem"`,func:"The pilgrims' destination = Heaven"},
+{phrase:"Trade and traffic in heaven",source:"Philippians 3:20",orig:`"our conversation is in heaven"`,func:"Bunyan translates 'conversation' (= citizenship/way of life) as 'trade and traffic' — more accurate than KJV"},
+{phrase:"Beelzebub",source:"Matthew 12:24",orig:`"chief of the devils"`,func:"Identifies the fair's ruler as Satan"},
+{phrase:"Apollyon",source:"Revelation 9:11",orig:`"in the Greek tongue Apollyon" (= Destroyer)`,func:"The demonic figure Christian already fought"},
+{phrase:"Legion",source:"Mark 5:9",orig:`"My name is Legion: for we are many"`,func:"Signifies the multitude of evil — a Roman legion = ~5,000"},
+{phrase:"Must needs go out of the world",source:"1 Corinthians 5:10",orig:`near word-for-word`,func:"No living person can avoid worldly temptation"},
+{phrase:"All the kingdoms of the world",source:"Matthew 4:8-10",orig:`Satan's temptation of Christ`,func:"Christ refused to buy the world's vanities — model for pilgrims"},
+{phrase:"Made a spectacle",source:"1 Corinthians 4:9",orig:`"we are made a spectacle unto the world"`,func:"Pilgrims as suffering witnesses, like apostles"},
+{phrase:"Not rendering railing for railing, but contrariwise blessing",source:"1 Peter 3:9",orig:`exact quotation`,func:"The ethic of non-retaliation; suffering as witness"},
+{phrase:"Meekness",source:"Matthew 5:5 (Beatitudes)",orig:`"Blessed are the meek"`,func:"Pilgrims embody the Beatitude; meekness converts onlookers"},
+{phrase:"Turned the world upside down / overturned",source:"Acts 17:6",orig:`"turned the world upside down"`,func:"Believers inevitably disrupt worldly order"},
+{phrase:"Stopped their ears",source:"Acts 7:57",orig:`the crowd against Stephen`,func:"Bunyan INVERTS it: the righteous stop their ears against temptation"},
+{phrase:"Catalogue: houses...souls",source:"Revelation 18:11-13",orig:`Babylon's merchants trade in "slaves, and souls of men"`,func:"Direct model for Bunyan's accumulatio of merchandise"},
+];
+
+function renderBible() {
+  const tbody = document.querySelector('#bible-table tbody');
+  tbody.innerHTML = bibleData.map(b => `
+<tr><td><strong>${b.phrase}</strong></td><td style="color:var(--accent);font-style:italic">${b.source}</td><td>${b.orig}</td><td>${b.func}</td></tr>`).join('');
+}
+
+// ===== KEY SENTENCES =====
+const keySentences = [
+{orig:`"All that cometh is vanity."`,modern:`Everything that comes is worthless.`,source:`Ecclesiastes 1:2`,sig:`Establishes the biblical verdict on the worldly fair. The entire town is named after this judgment.`},
+{orig:`"We buy the Truth."`,modern:`The only thing we want to buy is Truth.`,source:`Proverbs 23:23 — "Buy the truth, and sell it not"`,sig:`THE thematic heart. Truth may be bought but never sold — once acquired, it leaves the marketplace. The pilgrims make the one transaction that breaks the cycle of exchange.`},
+{orig:`"He that will go to the City, and yet not go through this town, must needs go out of the World."`,modern:`Anyone who wants Heaven without this town must die.`,source:`1 Corinthians 5:10`,sig:`No living Christian can avoid worldly temptation. The only escape is death itself.`},
+{orig:`"Turn away mine eyes from beholding vanity."`,modern:`Turn my eyes away from looking at worthless things.`,source:`Psalm 119:37 (exact quotation)`,sig:`Pilgrims literally speak Scripture as everyday language — embodying "the language of Canaan."`},
+{orig:`"They were pilgrims and strangers in the world... going to the heavenly Jerusalem."`,modern:`They were travelers and foreigners in this world, going home to Heaven.`,source:`Hebrews 11:13 + 12:22`,sig:`Defines Christian identity: believers are temporary residents on earth. Their identity is composed entirely of biblical language.`},
+{orig:`"Not rendering railing for railing, but contrariwise, blessing."`,modern:`Not returning abuse for abuse, but on the contrary, blessing.`,source:`1 Peter 3:9 (exact quotation)`,sig:`The ethic of non-retaliation — suffering endured without resentment becomes witness. This is what converts onlookers.`},
+{orig:`"The town where 'tis kept is lighter than vanity."`,modern:`The town is even emptier than emptiness itself.`,source:`Psalm 62:9`,sig:`Hyperbolic condemnation using a paradox — being lighter than something already weightless.`},
+{orig:`"Without laying out so much as one farthing upon these vanities."`,modern:`Without spending even the smallest coin on these worthless things.`,source:`Christ's Temptation (Matthew 4)`,sig:`Christ as the supreme anti-consumer: he walks through the ultimate marketplace and spends nothing.`},
+];
+
+function renderKeys() {
+  const c = document.getElementById('keys-container');
+  c.innerHTML = keySentences.map(k => `
+<div class="key-sent">
+  <div class="original">${k.orig}</div>
+  <div class="label">Modern English</div>
+  <div class="content">${k.modern}</div>
+  <div class="label">Biblical Source</div>
+  <div class="content" style="color:var(--accent);font-style:italic">${k.source}</div>
+  <div class="label">Significance</div>
+  <div class="content">${k.sig}</div>
+</div>`).join('');
+}
+
+// ===== ESSAY TEMPLATES =====
+const essays = [
+{q:"What is the central object of Bunyan's satire in the Vanity Fair episode?",
+a:`Bunyan's Vanity Fair satirizes the <strong>commodification of all human values</strong> by the worldly world. Through <em>accumulatio</em> (rhetorical piling-up), he lists what is sold: "houses, lands... preferments... wives, husbands, children... lives, blood, bodies, <strong>souls</strong>." The grammar treats souls and houses as equivalent merchandise — that flattening IS the argument: the worldly mind cannot distinguish the sacred from the saleable.<br><br>Within this, Bunyan targets two specific institutions: ecclesiastical corruption ("preferments") and the Roman Catholic Church ("the ware of Rome... greatly promoted"). The English Puritan distaste for both reflects Bunyan's Reformed theological position.`},
+{q:"How does Bunyan use biblical language to construct the pilgrims' identity?",
+a:`Bunyan has the pilgrims <strong>speak Scripture as native language</strong>, not merely allude to it. When asked what they'll buy: <em>Proverbs 23:23</em>. When tempted: <em>Psalm 119:37</em>. When examined: <em>Hebrews 11:13 + 12:22</em>. The narration of their conduct uses <em>1 Peter 3:9</em> verbatim. This consistent biblical idiom IS "the language of Canaan" (Isaiah 19:18). Because the fair-people are "men of this world," they cannot understand, and the two groups seem "barbarians each to the other." Bunyan argues that the <strong>believer's identity is constituted by Scripture itself</strong>.`},
+{q:"What is the significance of 'We buy the Truth'?",
+a:`From <em>Proverbs 23:23</em>: "Buy the truth, and sell it not." Note the <strong>one-way grammar</strong>: Truth may be bought but never sold. Once acquired, it leaves the marketplace forever. Three implications:<br>
+(1) <strong>Anti-commodity:</strong> The fair sells everything including souls; the pilgrims accept only truth — the one good that cannot be re-sold.<br>
+(2) <strong>Redefines "purchase":</strong> Faith is a transaction, but singular, permanent, non-material.<br>
+(3) <strong>Provokes the crisis:</strong> This answer enrages the fair because it refuses its fundamental premise that all things are commodities.`},
+{q:"How does the pilgrims' response to persecution reflect Christian ethical teaching?",
+a:`The pilgrims meet violence with meekness: "not rendering railing for railing, but contrariwise, blessing" (verbatim <em>1 Peter 3:9</em>). This embodies three teachings: the <strong>Beatitudes</strong> (Matthew 5:5, "Blessed are the meek"); Paul's "overcome evil with good" (Romans 12:21); Christ's "love your enemies" (Matthew 5:44). Crucially, this non-retaliation is <strong>rhetorically effective</strong>: their meekness "won to their side several of the men" — martyrdom as evangelism, proving Tertullian's maxim: <em>the blood of martyrs is the seed of the Church</em>.`},
+{q:"Why is Vanity Fair structurally important in The Pilgrim's Progress?",
+a:`Vanity Fair is a <strong>structural hinge</strong>. Before it, trials are internal/solitary (doubt, combat); here the trial is social, political, economic. Three outcomes:<br>
+(1) <strong>Faithful martyred</strong> — the only major pilgrim death, raising the stakes to life-and-death.<br>
+(2) <strong>Hopeful converted</strong> — born from witnessing suffering; the blood of martyrs produces new believers.<br>
+(3) <strong>Thematic shift</strong> from personal salvation to public witness in a hostile world.`},
+{q:"How does Bunyan's own life inform the Vanity Fair scene?",
+a:`Bunyan wrote in <strong>Bedford jail</strong> (~12 years for unlicensed preaching). The scene mirrors his experience: pilgrims accused of "deluding" people, imprisoned, mocked, "made a spectacle," threatened with death. The legal language ("examination," "sat upon them") mimics real courts that persecuted Puritan preachers. "The ware of Rome" reflects suspicion that the Restoration church was reverting to Catholic forms. The allegory translates <strong>lived political suffering into eternal spiritual meaning</strong>, granting Bunyan's persecution biblical legitimacy.`},
+];
+
+function renderEssays() {
+  const c = document.getElementById('essays-container');
+  c.innerHTML = essays.map((e,i) => `
+<div class="essay-tmpl" onclick="this.classList.toggle('open')">
+  <div class="essay-tmpl-header">
+    <h3>Q${i+1}: ${e.q}</h3>
+    <span class="passage-toggle">▾</span>
+  </div>
+  <div class="essay-tmpl-body">${e.a}</div>
+</div>`).join('');
+}
+
+// ===== QUIZ DATA =====
+const quizData = [
+// VOCAB
+{cat:"vocab",q:`What does "cheapen" mean in Bunyan's text?`,opts:[`To lower the value or quality of something 贬低`,`To bargain for; to buy 讲价、购买`,`To make something cheaper 降价`,`To steal 偷窃`],ans:1,explain:`"Cheapen" is an archaic verb meaning "to buy/bargain for" 古义=讲价、购买. From OE <em>cēapian</em> (to trade), cognate with German <em>kaufen</em>. NOT "to degrade."`},
+{cat:"vocab",q:`What does "lusty" mean in this passage?`,opts:[`Full of sexual desire 色欲的`,`Angry, furious 愤怒的`,`Full of vigour, bustling 充满活力、兴旺热闹`,`Lazy, sluggish 懒惰的`],ans:2,explain:`"Lusty" = full of vitality, bustling 充满活力、兴旺。Note 23 confirms. NOT sexual in 17th-century usage.`},
+{cat:"vocab",q:`What does "pitifully" mean in "they beat them pitifully"?`,opts:[`In a way that arouses pity 可怜地`,`Gently, with compassion 温柔地`,`Pitilessly, mercilessly 残酷地、毫不留情地`,`Reluctantly 不情愿地`],ans:2,explain:`One of the most extreme false friends: "pitifully" = pitilessly 残酷地, the EXACT OPPOSITE of modern meaning. Note 49 confirms.`},
+{cat:"vocab",q:`What does the archaic verb "let" mean in "let them in their journey"?`,opts:[`To allow 允许`,`To hinder, obstruct 阻碍`,`To help 帮助`,`To release 释放`],ans:1,explain:`Archaic "let" = to hinder/obstruct 阻碍 (note 42). The OPPOSITE of modern "allow." Survives only in tennis "let ball."`},
+{cat:"vocab",q:`What does "amuse" mean in Bunyan?`,opts:[`To entertain, make laugh 逗乐`,`To bore, make tired 使无聊`,`To puzzle, bewilder 困惑、迷惑`,`To anger, irritate 激怒`],ans:2,explain:`Archaic "amuse" = to puzzle, perplex 困惑。NOT "to entertain."`},
+{cat:"vocab",q:`What does "carriage" mean in "beholding the carriage of the men"?`,opts:[`A horse-drawn vehicle 马车`,`Luggage, baggage 行李`,`Bearing, demeanour 举止、风度`,`A prison cart 囚车`],ans:2,explain:`"Carriage" = bearing, demeanour, manner of conducting oneself 举止风度 (note 38). NOT a vehicle.`},
+{cat:"vocab",q:`What does "still" mean in "laughing still at all that befell them"?`,opts:[`Quietly 安静地`,`Nevertheless 仍然`,`Always, continually 始终不停`,`Motionlessly 静止地`],ans:2,explain:`Archaic "still" = always, continually 始终不停 (note 45). NOT "nevertheless" or "motionless."`},
+{cat:"vocab",q:`What is a "farthing"?`,opts:[`A large gold coin 大金币`,`A quarter of a penny — the smallest British coin 最小币值`,`A type of bread 面包`,`A French coin 法国硬币`],ans:1,explain:`A farthing = ¼ penny, the smallest unit 最小币值 (note 29). "Not one farthing" = nothing at all 一文不花。`},
+{cat:"vocab",q:`What does "Bedlams" mean?`,opts:[`Prisoners 囚犯`,`Foreigners 外国人`,`Madmen, lunatics 疯子`,`Beggars 乞丐`],ans:2,explain:`"Bedlams" = madmen 疯子 (note 33). From Bethlehem Hospital, London's famous asylum.`},
+{cat:"vocab",q:`What does "outlandish" mean here?`,opts:[`Bizarre, strange 古怪的`,`Foreign, alien 外乡的、外来的`,`Fashionable 时尚的`,`Dangerous 危险的`],ans:1,explain:`Archaic "outlandish" = foreign, from out of the land 外来的 (note 34). NOT modern "bizarre."`},
+// BIBLE
+{cat:"bible",q:`Where does the word "vanity" (= emptiness) come from biblically?`,opts:[`Genesis 1`,`Ecclesiastes 1:2`,`Psalm 23`,`Revelation 21`],ans:1,explain:`Ecclesiastes 1:2: "Vanity of vanities; all is vanity." Hebrew <em>hevel</em> = breath/vapour.`},
+{cat:"bible",q:`What is the source of "We buy the Truth"?`,opts:[`Psalm 119:37`,`1 Peter 3:9`,`Proverbs 23:23`,`Matthew 5:5`],ans:2,explain:`Proverbs 23:23: "Buy the truth, and sell it not; also wisdom, and instruction, and understanding."`},
+{cat:"bible",q:`"Turn away mine eyes from beholding vanity" is quoted from:`,opts:[`Ecclesiastes 12`,`Isaiah 19:18`,`Psalm 119:37`,`Romans 12:21`],ans:2,explain:`Psalm 119:37 — exact quotation in the KJV.`},
+{cat:"bible",q:`"Not rendering railing for railing" comes from:`,opts:[`Matthew 5:44`,`1 Peter 3:9`,`Romans 12:21`,`Hebrews 11:13`],ans:1,explain:`1 Peter 3:9: "Not rendering evil for evil, or railing for railing: but contrariwise blessing."`},
+{cat:"bible",q:`The name "Apollyon" appears in which biblical book?`,opts:[`Genesis`,`Matthew`,`Revelation`,`Psalms`],ans:2,explain:`Revelation 9:11: "the angel of the bottomless pit, whose name in the Greek tongue hath his name Apollyon" (= Destroyer).`},
+{cat:"bible",q:`"My name is Legion: for we are many" is from:`,opts:[`Luke 4:5`,`Mark 5:9`,`Acts 17:6`,`1 Corinthians 4:9`],ans:1,explain:`Mark 5:9 — the demon-possessed man identifies himself. A Roman legion = ~5,000 soldiers.`},
+{cat:"bible",q:`When Beelzebub shows Christ "all the kingdoms of the world," this alludes to:`,opts:[`The Crucifixion`,`The Last Supper`,`The Temptation of Christ (Matthew 4:8-10)`,`The Resurrection`],ans:2,explain:`Matthew 4:8-10 / Luke 4:5-8: Satan tempts Jesus with worldly power. Christ refuses.`},
+{cat:"bible",q:`"The language of Canaan" comes from:`,opts:[`Isaiah 19:18`,`Hebrews 11:13`,`Philippians 3:20`,`Proverbs 23:23`],ans:0,explain:`Isaiah 19:18: cities "shall speak the language of Canaan." Canaan = the Promised Land = Palestine.`},
+{cat:"bible",q:`"Pilgrims and strangers on the earth" is from:`,opts:[`1 Peter 3:9`,`Matthew 4:8`,`Hebrews 11:13`,`Revelation 9:11`],ans:2,explain:`Hebrews 11:13: "confessed that they were strangers and pilgrims on the earth."`},
+{cat:"bible",q:`"We are made a spectacle unto the world" is from:`,opts:[`Acts 17:6`,`1 Corinthians 4:9`,`Ecclesiastes 1:2`,`Psalm 62:9`],ans:1,explain:`1 Corinthians 4:9 — Paul describes apostles as public spectacles of suffering.`},
+// ALLEGORY
+{cat:"allegory",q:`What does Vanity Fair represent?`,opts:[`A specific historical marketplace`,`The Roman Catholic Church only`,`The worldly system of desires, commerce, and temptation`,`Bunyan's hometown`],ans:2,explain:`Vanity Fair = the entire worldly system where everything, including souls, is treated as merchandise.`},
+{cat:"allegory",q:`Who is "the Prince of princes"?`,opts:[`King Charles II`,`John Bunyan`,`Jesus Christ`,`Beelzebub`],ans:2,explain:`"Prince of princes" = Jesus Christ (note 25), who walked through the fair without spending a farthing.`},
+{cat:"allegory",q:`What does "the ware of Rome" symbolize?`,opts:[`Italian trade goods`,`Roman military equipment`,`The Roman Catholic Church's corruptions`,`Ancient Roman philosophy`],ans:2,explain:`"The ware of Rome" = an attack on Catholic corruptions: indulgences, sale of church offices, holy relics (note 20).`},
+{cat:"allegory",q:`What does "the language of Canaan" represent?`,opts:[`The Hebrew language`,`The language of true believers (Scripture-saturated speech)`,`French court language`,`Latin`],ans:1,explain:`"The language of Canaan" = the spiritual language of believers, saturated with Scripture (Isaiah 19:18).`},
+// COMPREHENSION
+{cat:"comprehension",q:`What are the THREE reasons the pilgrims cause a hubbub?`,opts:[`They fight, steal, and preach`,`Their clothing, speech, and rejection of merchandise`,`They are rich, famous, and powerful`,`They mock, curse, and riot`],ans:1,explain:`(1) Raiment is different; (2) Speech is different ("language of Canaan"); (3) They "set very light by" all the wares. Bunyan uses "First... Secondly... Thirdly..." (sermon structure).`},
+{cat:"comprehension",q:`Why does Bunyan say one would have to "go out of the World" to avoid Vanity Fair?`,opts:[`Because the town is very large`,`Because no living Christian can avoid worldly temptation`,`Because the town has walls`,`Because God commands it`],ans:1,explain:`The theological point: temptation is inescapable while alive. "Go out of the World" = die. Echoes 1 Corinthians 5:10.`},
+{cat:"comprehension",q:`How do some men in the fair come to defend the pilgrims?`,opts:[`The pilgrims bribe them`,`They are secretly Christians already`,`The pilgrims' meekness and patience under abuse persuades them`,`The great one of the fair orders it`],ans:2,explain:`The pilgrims' non-retaliation ("not rendering railing for railing") wins converts — suffering as witness/evangelism.`},
+{cat:"comprehension",q:`What happens to Faithful AFTER this passage?`,opts:[`He escapes with Christian`,`He is tried before Lord Hate-good and martyred`,`He becomes lord of the fair`,`He converts Beelzebub`],ans:1,explain:`Faithful is tried, condemned, and executed as a martyr — burned at the stake. A chariot carries him to the Celestial City. Christian escapes and gains Hopeful as a new companion.`},
+{cat:"comprehension",q:`What punishment do the pilgrims receive after their second examination?`,opts:[`They are released with a warning`,`They are fined one farthing`,`They are beaten mercilessly, put in irons, and led in chains through the fair`,`They are sent back to the City of Destruction`],ans:2,explain:`"They beat them pitifully, and hanged irons upon them, and led them in chains up and down the fair" as a public spectacle. "Pitifully" = pitilessly/mercilessly.`},
+{cat:"comprehension",q:`Who is the author of The Pilgrim's Progress and what was his situation?`,opts:[`William Shakespeare, a playwright in London`,`John Milton, blind and dictating to scribes`,`John Bunyan, a Puritan preacher imprisoned for ~12 years`,`Daniel Defoe, a journalist and merchant`],ans:2,explain:`John Bunyan (1628-1688), Baptist preacher, imprisoned ~12 years in Bedford jail for unlicensed preaching. Began the book in prison.`},
+];
+
+let quizState = {};
+let quizCorrect = 0;
+let quizAnswered = 0;
+
+function renderQuiz(filter) {
+  const c = document.getElementById('quiz-container');
+  const items = filter === 'all' ? quizData : quizData.filter(q => q.cat === filter);
+  c.innerHTML = items.map((q,i) => {
+    const key = filter + '_' + i;
+    return `
+<div class="quiz-card" data-cat="${q.cat}" id="qcard_${key}">
+  <div class="quiz-q"><span class="quiz-q-num">${i+1}</span><span>${q.q}</span></div>
+  <div class="quiz-options">
+    ${q.opts.map((o,j) => `<div class="quiz-opt" data-key="${key}" data-idx="${j}" data-ans="${q.ans}" onclick="selectOpt(this)">${String.fromCharCode(65+j)}. ${o}</div>`).join('')}
+  </div>
+  <button class="quiz-btn" onclick="checkAnswer('${key}', ${q.ans})">Check Answer</button>
+  <div class="quiz-answer" id="ans_${key}">${q.explain}</div>
+</div>`;
+  }).join('');
+  updateScore();
+}
+
+function selectOpt(el) {
+  const key = el.dataset.key;
+  document.querySelectorAll(`.quiz-opt[data-key="${key}"]`).forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  quizState[key] = parseInt(el.dataset.idx);
+}
+
+function checkAnswer(key, ans) {
+  if (quizState[key] === undefined) return;
+  const opts = document.querySelectorAll(`.quiz-opt[data-key="${key}"]`);
+  const wasAnswered = opts[0].classList.contains('correct') || opts[0].classList.contains('wrong');
+  if (wasAnswered) return;
+
+  opts.forEach((o,i) => {
+    if (i === ans) o.classList.add('correct');
+    else if (i === quizState[key] && i !== ans) o.classList.add('wrong');
+  });
+  document.getElementById('ans_' + key).classList.add('show');
+  quizAnswered++;
+  if (quizState[key] === ans) quizCorrect++;
+  updateScore();
+}
+
+function updateScore() {
+  document.getElementById('score-display').textContent = quizCorrect + '/' + quizAnswered;
+}
+
+function resetQuiz() {
+  quizState = {};
+  quizCorrect = 0;
+  quizAnswered = 0;
+  const activeFilter = document.querySelector('#sec-quiz .filter-pill.active');
+  const cat = activeFilter ? activeFilter.textContent.toLowerCase().trim() : 'all';
+  const filterMap = {'all questions':'all','vocabulary':'vocab','biblical sources':'bible','allegory':'allegory','comprehension':'comprehension'};
+  renderQuiz(filterMap[cat] || 'all');
+}
+
+function filterQuiz(cat) {
+  document.querySelectorAll('#sec-quiz .filter-pill').forEach(p => p.classList.remove('active'));
+  event.target.classList.add('active');
+  quizState = {};
+  quizCorrect = 0;
+  quizAnswered = 0;
+  renderQuiz(cat);
+}
+
+// ===== INIT =====
+renderPassages();
+renderVocab('all');
+renderBible();
+renderKeys();
+renderEssays();
+renderQuiz('all');
+</script>
+</body>
+</html>
